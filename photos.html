@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos · WYD Pray</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Barlow+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#0d1226;--card:#151b36;--line:#2a3157;--ink:#f1ecdf;--soft:#b7b3a8;--gold:#e7b65a;--yellow:#f5cf5f}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1e;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 40% at 50% 0%,#1d2650 0%,var(--bg) 60%);padding:14px 16px 40px}
+.top{display:flex;align-items:center;height:48px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:rgba(231,182,90,.1)}
+h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;font-weight:600;font-size:30px;letter-spacing:-.01em;line-height:1.05;text-align:center;color:var(--yellow)}
+.sub{margin:0 0 16px;text-align:center;font-size:14px;color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.chips button{flex:none;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;font:600 14px 'Source Sans 3',sans-serif;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.div{margin:16px 0 8px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+.fig{margin:0;display:flex;flex-direction:column;gap:5px}
+.fig figcaption{font-size:12px;text-align:center;color:var(--soft)}
+.fig figcaption.nodate{color:#6f6c66;font-style:italic}
+.cell{all:unset;display:block;cursor:pointer;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#1d2448}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.empty{padding:34px 20px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:15px;line-height:1.6}
+.empty svg{display:block;margin:0 auto 10px}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:#8f8b80}
+/* full-screen viewer */
+.lb{position:fixed;inset:0;z-index:10;background:#05070f;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lbh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;max-width:760px;width:100%;margin:0 auto}
+.lbh .cap b{display:block;font-size:15px}.lbh .cap span{font-size:13px;color:var(--soft)}
+.lbm{flex:1;display:flex;align-items:center;justify-content:center;padding:0 8px;min-height:0}
+.lbm img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lbf{display:flex;justify-content:center;gap:16px;padding:14px 14px 24px}
+.ib{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ib:disabled{opacity:.3;cursor:default}
+.dl{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--gold);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
+.dl:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.lbc{font-size:13px;color:var(--soft);align-self:center;min-width:64px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+  </div>
+  <h1>Photos</h1>
+  <p class="sub" style="margin-bottom:18px">Moments from our journey to Seoul</p>
+  <div id="list"></div>
+  <p class="foot">St. Paul Chong Hasang Korean Catholic Church</p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lbh"><div class="cap" id="cap"></div><button class="ib" id="lbClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lbm"><img id="lbImg" alt=""></div>
+  <div class="lbf">
+    <button class="ib" id="lbPrev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span class="lbc" id="lbCount"></span>
+    <button class="ib" id="lbNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <a class="dl" id="lbDl" href="#" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   PHOTOS — administrator only.
+   1. Put the picture files in the "photos" folder next to this page.
+   2. Add one line per photo below. date = the day the photo is added (upload date):
+      { album:"Preliminary Meeting", date:"2026-11-21", file:"photos/meeting-01.jpg", caption:"" },
+   Photos show three per row, newest date first, with the date under each.
+   ============================================================ */
+const PHOTOS = [
+  { album:"Parish Community", date:"2026-12-10", file:"photos/parish-community.jpg", caption:"Our parish community with the bishop" },
+  { album:"Youth Gathering", date:"2026-12-10", file:"photos/youth-gathering.jpg", caption:"Youth gathering" },
+  { album:"Our Patron Saints", date:"2026-12-10", file:"photos/korean-martyr-saint.jpg", caption:"Korean martyr saint" }
+];
+</script>
+<script>
+{
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const fmt=s=>{const[y,m,d]=String(s).split("-").map(Number);return m?MON[m-1]+" "+d:""};
+  const src=f=>f;
+  const photos=PHOTOS.map((p,i)=>Object.assign({i},p)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||a.i-b.i);
+  let view=photos,cur=0;
+  const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const short=d=>{const[y,m,dd]=String(d).split("-").map(Number);return m?MS[m-1]+" "+dd+", "+y:""};
+  function render(){
+    const el=document.getElementById("list");
+    if(!view.length){
+      el.innerHTML='<div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>No photos yet.<br>Photos from our gatherings will appear here.</div>';
+      return;
+    }
+    el.innerHTML='<div class="grid">'+view.map((p,k)=>'<figure class="fig"><button class="cell" data-k="'+k+'" aria-label="Open photo '+(k+1)+'"><img src="'+esc(src(p.file))+'" alt="'+esc(p.caption||"Photo")+'" loading="lazy"></button><figcaption class="'+(p.date?"":"nodate")+'">'+(p.date?esc(short(p.date)):"Date to be added")+'</figcaption></figure>').join("")+'</div>';
+    el.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>open(+b.dataset.k)));
+  }
+  const lb=document.getElementById("lb"),img=document.getElementById("lbImg");
+  let lastFocus=null;
+  function show(){
+    const p=view[cur];
+    img.src=src(p.file); img.alt=p.caption||"Photo";
+    const dl=document.getElementById("lbDl"); dl.href=src(p.file); dl.setAttribute("download",String(p.file).split("/").pop());
+    document.getElementById("cap").innerHTML='<b>'+esc(p.date?fmt(p.date)+", "+String(p.date).slice(0,4):"Date to be added")+'</b>';
+    document.getElementById("lbCount").textContent=(cur+1)+" of "+view.length;
+    document.getElementById("lbPrev").disabled=cur===0;
+    document.getElementById("lbNext").disabled=cur===view.length-1;
+  }
+  function open(k){cur=k;lastFocus=document.activeElement;lb.classList.add("open");show();document.getElementById("lbClose").focus()}
+  function close(){lb.classList.remove("open");if(lastFocus)lastFocus.focus()}
+  const go=d=>{const n=cur+d;if(n>=0&&n<view.length){cur=n;show()}};
+  let DL=null;
+  try{ if(window.claude&&claude.use) claude.use("downloads").then(x=>{DL=x}).catch(()=>{}); }catch(e){}
+  document.getElementById("lbDl").addEventListener("click",async e=>{
+    if(!DL) return;            /* outside Claude: the normal download link works */
+    e.preventDefault();
+    const p=view[cur];
+    try{
+      const blob=await (await fetch(src(p.file))).blob();
+      await DL.save({filename:String(p.file).split("/").pop(),data:blob});
+    }catch(err){ if(err&&err.code==="host_unavailable"){alertBox("To save photos, open this page in a browser.")} }
+  });
+  function alertBox(t){const n=document.createElement("div");n.textContent=t;n.style.cssText="position:fixed;left:16px;right:16px;bottom:96px;z-index:20;background:#151b36;border:1px solid #e7b65a;color:#f1ecdf;padding:12px 14px;border-radius:12px;text-align:center;font-size:14px";document.body.appendChild(n);setTimeout(()=>n.remove(),3500)}
+  document.getElementById("lbClose").onclick=close;
+  document.getElementById("lbPrev").onclick=()=>go(-1);
+  document.getElementById("lbNext").onclick=()=>go(1);
+  document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+  let tx=null;
+  lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null});
+  if(document.readyState==="complete")render();else window.addEventListener("load",render);
+}
+</script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

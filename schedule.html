@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule · WYD Pray</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<style>
+:root{--bg:#0d1226;--card:#151b36;--line:#2a3157;--ink:#f1ecdf;--soft:#b7b3a8;--gold:#e7b65a;--yellow:#f5cf5f}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1e;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 40% at 50% 0%,#1d2650 0%,var(--bg) 60%);padding:14px 16px 40px}
+.top{display:flex;align-items:center;height:48px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:rgba(231,182,90,.1)}
+h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.01em;font-weight:600;font-size:30px;line-height:1.05;text-align:center;color:var(--yellow)}
+.sub{margin:0 0 16px;text-align:center;font-size:14px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+.tabs button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--soft);font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.group{margin:18px 0 10px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.ev.open{border-color:var(--gold)}
+.ev.past{opacity:.82}
+.head{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:14px;cursor:pointer}
+.head:focus-visible,.tabs button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.date{flex:none;width:58px;border-radius:12px;background:rgba(231,182,90,.12);border:1px solid rgba(231,182,90,.4);text-align:center;padding:6px 0 7px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1}
+.date .m{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--gold)}
+.date .d{font-size:28px;font-weight:600;color:var(--ink);margin:3px 0 2px}
+.date .w{font-size:12px;letter-spacing:.06em;color:var(--soft)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.info b{font-size:17px;line-height:1.25;font-weight:600}
+.info .ko{font-size:13px;color:var(--soft)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.tag.up{border-color:var(--yellow);color:var(--yellow)}
+.tag.today{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+.chev{flex:none;transition:transform .2s}
+.ev.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 16px 18px}
+.ev.open .body{display:block}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.rows dt{color:var(--gold);font-weight:600}
+.rows dd{margin:0}
+.rows dd.blank{color:var(--soft);font-style:italic}
+.det h4{margin:6px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.det p{margin:0 0 12px;font-size:16px;line-height:1.6;white-space:pre-line}
+.det ul{margin:0 0 12px;padding-left:1.2em;font-size:16px;line-height:1.6}
+.det .blank{color:var(--soft);font-style:italic}
+.audio{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:4px 0 14px}
+.audio .al{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--yellow);margin-bottom:8px}
+.audio audio{width:100%;height:40px}
+.kp{margin:0 0 14px}.kh{font-size:15px;font-weight:600;color:var(--yellow);margin:0 0 6px}
+.kp ul{margin:0;padding-left:1.15em;font-size:15px;line-height:1.55}.kp li{margin:0 0 7px}
+.tr{border-top:1px solid var(--line);padding-top:12px}
+.tr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--gold);font-size:15px}
+.tr h5{margin:16px 0 6px;font-size:15px;color:var(--yellow)}
+.tr p{font-size:15px;line-height:1.7;margin:0}
+.empty{padding:22px 16px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:15px}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:#8f8b80}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+  </div>
+  <h1>Schedule</h1>
+  <p class="sub">Our journey to WYD Seoul 2027 · tap an event for details</p>
+
+  <div class="tabs" role="group" aria-label="Show events">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="up" aria-pressed="false">Upcoming</button>
+    <button data-f="past" aria-pressed="false">Past</button>
+  </div>
+
+  <div id="list"></div>
+  <p class="foot">St. Paul Chong Hasang Korean Catholic Church</p>
+</div>
+
+<script>
+/* ============================================================
+   SCHEDULE — the organizer adds events here.
+   Copy one { ... } block, paste it below the last one, and change it.
+   date: "YYYY-MM-DD"   time / place / who: leave "" if not known yet
+   details: a short paragraph (or "")   summary: key points list (optional)
+   audio: recording file name in this folder (optional)   transcript: [{h, t}] (optional)
+   ============================================================ */
+const SCHEDULE = [
+{
+ "date": "2026-11-21",
+ "title": "Preliminary Meeting",
+ "titleKo": "예비 모임",
+ "time": "Around 7:15 PM",
+ "place": "Parish",
+ "who": "Students & Parents",
+ "audio": "meeting.mp3",
+ "summary": [
+  "WYD Seoul 2027 runs August 3–8. The group plans to leave Seattle on August 1, arrive August 2, and return August 10.",
+  "WYD is a pilgrimage, not a trip: we go because World Youth Day is held in Korea this time.",
+  "Participation is not confirmed yet; two families have already withdrawn.",
+  "We will use the organizing committee's official package with a church stay or homestay: A1 (Aug 2 evening – Aug 9: lodging, meals, transit and insurance, pilgrim kit) or A1+ (one extra day, to Aug 10).",
+  "Flights: one group purchase for those leaving Seattle Aug 1 and returning from Incheon Aug 10. Anyone using miles or different dates books on their own. As of Nov 13, round trip was about $1,710 (Korean Air, Delta) and $2,400 (Alaska).",
+  "Basic cost per person: airfare (about $1,700) plus the package fee (about $340 for the whole stay, not per day), roughly $2,100. Extra costs (local transport, snacks, a free last day, preparation activities, spending money) will be shared with the confirmation form.",
+  "Families pay the airfare and the package fee. The Archdiocese of Seattle youth office is giving the parish $10,000, and the parish will support the other costs as much as it can.",
+  "Preparation: 3–4 lessons on WYD, Korea and the Korean Church; an Archdiocese of Seattle WYD gathering next spring (date to be set); 2–3 student fundraisers; icebreakers, prayer and possibly an overnight retreat. Monthly meetings on Saturday or Sunday, starting mid-December.",
+  "Students fill out and hand in the confirmation form themselves. Target: early January (the church stay/homestay deadline is May 31, 2027, but airfares may rise).",
+  "Chaperones: three planned plus Father. One from the Lacey community is confirmed; two from Tacoma are being contacted.",
+  "After confirmation, a parents' group chat will be opened. Until then, updates come by individual KakaoTalk messages."
+ ],
+ "transcript": [
+  {
+   "h": "1. 모임 취지 및 준비위원회 소개",
+   "t": "네, 그, 음... 오늘 이렇게 모인 거는 다들 아시겠지만 WYD 서울 세계청년대회가 이제 어, 1년도 남지 않았습니다. 지금 한 250일 정도 남았는데요. 우리 공동체에서도 이제 청소년들하고 같이 가면 좋겠다 해서 네, 참가 희망자를 받았고. 어, 그래서 이제 희망자 받은 거를 여러분들께 어쨌든 관련해서 설명도 좀 드리고, 그리고 질문이 분명히 있으실 거예요. 질문도 질문에 대해서도 답변드릴 수 있는 거 답변드리고자 오늘 이렇게 모였습니다. 그래서, 어, 네. 그래서 오늘 참가한 학생들, 그리고 참가하는 학생들, 희망하는 학생들의 부모님들, 네, 그리고 제가 이제 이 세계청년대회를 준비하는 거가 혼자 하기는 그렇잖아요. 그래서 준비위원회를 좀 구성했는데요. 예, 준비위원회 위원분들이랑, 이제 어, 인솔자는 지금 현재 정하고 있는데 레이시 공동체는 네, 정해져서 우리 인솔자 자매님 한 분 이렇게 어, 오시게 되었습니다. 그래서 오늘 조금 설명을 드리고 여러분들의 질문을 좀 받는 걸로 시간을 좀 보내겠습니다."
+  },
+  {
+   "h": "2. 전체 대회 및 이동 일정",
+   "t": "어, 제가 그 여러분들께 보내드린 것은 보셨죠? 다 보셨나요? 네, 네. 네. 일단 조금 다시 한번 설명을 드리면, 이제 저희는 8월 3일부터 8월, 음... 8월 8일까지 대회가 이제 진행이 됩니다. 그래서 저희가 8월 1일에 어, 여기 시애틀에서 이제 출발을 해서 이제 8월 2일 날 도착을 하고, 그리고 이제 8월 3일부터 8월 8일까지 어, 그 대회 일정을 가지고, 그리고 8월 10일 날 돌아오는 일정을 지금 계획하고 있습니다."
+  },
+  {
+   "h": "3. 세계청년대회(WYD)의 의미: 여행(Trip)이 아닌 순례(Pilgrim)",
+   "t": "어... 사실 세계청년대회가 어떤 건지 우리 학생들은 아나? 알아요? 학생들은 알 거야. 아니. 몰라? 너 배웠잖아. 너 배웠잖아. 아빠, 가르쳐 줬잖아. 몰라? 몰라요. 아. 안다고 얘기해. 몰라. 안다고 해. 한국어로 쉽게 얘기하면 알아듣지. 어. 음. 네. 전 세계 가톨릭 청년들이 한 자리에 모여서 이제 어, 교황님도 교황님도 만나고, 그다음에 거기에서 우리 한 자리에 모여서 어, 행사를 가지는 거예요. 우리가 이쪽 한 자리에서 이제 세계 청년, 세계 가톨릭 청년들이 만나서 어, 시간을 가지는 어, 그 행사를 얘기하는데. 근데 음, 이제 우리는 이번에 서울을 가니까, 한국을 가니까 어, 이제 다들 트립(Trip)이라고 많이들 얘기하는데, 사실 트립이 아니라 필그림(Pilgrim)이다. 순례, 순례. 세계청년대회를 우리가 한국을 가는 게 아니고, 음. 세계청년대회를 가는데 거기가 하필 이번 내년에 한국에서 하는 거야. 그래서 한국을 가는 거야. 만약에 세계청년대회가 내년에 어, 다른 나라에서 했으면, 다른 나라에서 했으면 그 다른 나라로 가는 거야. 근데 이번 내년 세계청년대회가 한국에서 하는 걸로 정해져서 우리가 한국을 가는 거야. 어. 무슨 얘긴지 알겠지? 네. 어. 한국으로 트립 가는 게 아니라, 어, 세계청년대회 필그림이 내년에 한국에서 하기 때문에 우리 한국을 가는 거다. 오케이? 음. 그러니까 이제 좀 퍼포즈(Purpose)가 다 좀 다른 거야. 목적이 좀 다른."
+  },
+  {
+   "h": "4. WYD의 목적과 순례의 가치",
+   "t": "예, 그래서 음... 여러분들께 이제 그 이 자료들, 자료를 보내드렸는데요. 아무튼 이 WYD는 사실 아이들한테 설명, 한마디로 설명하기 참 쉽지 않아요. 네, 쉽지 않은데 일단 우리가 여기서 무엇을 준비하느냐, 그리고 준비한 것을 가지고 거기 가서 어떻게 지내느냐 어, 에 따라서 이제 아이들이 얻어가는 것들이 분명히 있겠죠. 아, WYD가 이런 거구나. 어, 내가 나도 가톨릭 청년, 가톨릭 어, 청소년인데, 어, 저 사람도 가톨릭 청소년이어서 이곳에 왔구나. 어. 아, 우리나라, 여기 미국에만 가톨릭 청년이 있는 게 아니라 전 세계 가톨릭 청년들이 많이 있구나. 어, 그 청년들이 우리가 우리가 믿는 예수님을 같이, 같이 저 사람도 저 친구도 예수님을 믿는 사람이구나. 어, 그럼 우리가 좀 뭔가 그 We have in common, right? 어, 우리가 좀 공통점이 있네. 음, 그럼 그것과 관련해서 얘기도 나눌 수 있고, 어. 그다음에 거기에서 아, 너네 나라는 어때? 어, 우리나라는 이래. 어, 미국에서는 이렇게 해. 뭐 예를 들어 브라질 사람이면 브라질 거기는 어떻게 해? 미사는 어떻게 해? 뭐 이런 것들을 이야기 나눌 수 있는 시간들이 마련된다. 음. 그게 세계청년대회라고 보면 돼요. 음. 우리가 물론 가 볼 수도 있겠지. 브라질을 가 볼 수도 있고 여행으로 가 볼 수도 있고 뭐, 뭐 멕시코를 가 볼 수도 있고 하겠지만, 그냥 그 친구들이 다 한 자리에서 4년에 한 번씩 이렇게 모인다. 그래서 그 거기서 이야기를 나눈다. 어, 그런 게 그게 이제 WYD입니다. 그래서 WYD의 취지는 제가 말씀드렸지만 명확합니다. 여행이 아니라 순례. 어, 순례다. 그러니까 우리가 어, 여행을 가는 목적이 다르고 순례에 가는 목적이 다르듯이, 우리가 준비해야 될 것들이 여행을 가는 것과는 조금 달라야 한다 라는 거를 이제 말씀드리는 겁니다."
+  },
+  {
+   "h": "5. 인원 변동 및 숙박 옵션 선택 (처치 스테이 / 홈스테이)",
+   "t": "WYD는 어떻게 참가하느냐. 어, 그래서 우리가 이렇게 참가 희망자들을 받은 것이고, 참가 희망자와 부모님들에게 설명을 드리면 또 분명히 마음이 바뀔 수도 있다는 생각이 듭니다. 네, 그래서 확정을 하지 않은 것이고. 네, 그래서 어, 제가 이 보내드린 것들을 보시고 이미 두 분이 취소를 하셨습니다. 네, 그래서 어, 어, 그래서 인원 변동이 이미 좀 있습니다. 네. 아... 그리고 그래서 우리가 참가하는데 음, 참가 방법이 있겠죠. 참가 방법은 음... WYD 한국에서 이 조직을 하는 조직위원회가 있겠죠. 그 조직위원회는 음, 정말 단순하게 준비합니다. 목적은 한 사람이라도 더 많은 청년이 한국에 올 수 있게. 네. 준비하는 거예요. 그러니까 준비 방법은 단순합니다. 우리는 비행기를 타고 가죠. 그리고 거기 가서 조직위원회에서 구성해 놓은 여러 가지 옵션들이 있는데 그 옵션을 선택해서 참여하는 겁니다. 선택해서. 3일부터 8일까지 거기에서 시간을 보내는 것은 어, 다 공통적인데, 거기에서 옵션이 다르다고 하는 건 음, 이제 어, 그, 그 참여하는 그 동안 어떤 방법으로 뭐 이동을 할 거며, 어떤 방법으로 밥을 먹을 거며, 뭐 이런 것들, 그런 옵션들이 좀 다릅니다. 그런데 WYD에서 가장 권장하는 건 음, 그 모든 그 옵션들을 가지고 플러스 홈스테이(Homestay) 또는 처치 스테이(Church stay)를 가장 권장합니다. 네. 그래서 저희는 어, WYD 조직위원회에서 제시하는 공식 옵션인 처치 스테이 또는 홈스테이 어, 가 포함된 어, 일정을 이제 보내려고 합니다."
+  },
+  {
+   "h": "6. 조직위원회 패키지 유형 상세 안내 (A1 및 A1+)",
+   "t": "뭐 사실은 여러 가지 이제 방법들이 있어요. 뭐 저희가 고민했던 거는 음... WYD 순례 여행사가 있거든요. 그 여행사에서 어, 이제 준비해 주는 그 옵션으로 우리가 참여한다, 할 거냐 어, 아니면 이 처치 스테이를 할 거냐 이런 걸로 이제 고민을 좀 했었는데, 어... WYD의 취지에 가장 맞는 건 어, 제가 지금 말씀드렸던 처치 스테이 또는 홈스테이가 포함된 그 방법이라고 생각이 들었습니다. 그래서 어, 우리는 순례를 가는 것이니만큼 홈스테이 또는 처치 스테이 어, 의 일정을 보내는 방법으로 이제 준비를 하려고 합니다. 네, 그래서 그 여러분들 제가 참가 관련 정보 보내드린 것 중에 이제 이 밑에 보면 패키지 유형이 있거든요. 패키지 유형. 거기에 사실은 A부터 F까지, F나 J까지 있어요. 그런데 처치 스테이가 포함된 어, 이 유형은 A1 그다음에 A+ 이 10일 일정 추가 요 두 가지입니다. 네, 그래서 A1은 이제 8월 2일 저녁부터 8월 9일까지 어, 숙박, 홈스테이 또는 처치 스테이를 한다. 그리고 거기에 매 조식이 포함되는 것이고, 그다음에 식사는 8월 2일 석식부터 8월 9일 조식까지 제공이 되고, 교통 및 보험은 8월 2일부터 8월 9일까지 아마 그 교통 카드를 아마 줄 것 같습니다. 어, 그 카드로 하면 되는 것이고. 그리고 순례자 키트라고 해서 이제 배낭이랑 그 배낭 안에 그, 그, 그 대회를 보내게 될 여러 가지 어, 뭐 키트들이 담겨 있는 네, 그 백팩을 아마 받게 될 것 같습니다. 네, 그렇게 해서 어, 이 A1 유형이 구성되어 있고, A1+ 8월 10일은 어, 하루씩 더 연장이 되는, 네, 그것만 좀 다릅니다."
+  },
+  {
+   "h": "7. 항공편 구매 방식 (공동 구매 vs 개인 구매)",
+   "t": "네. 그래서 어, 이제 여러분들이 어, 보셔야 할 것은 이제 숙박 및 항공편은 말씀드렸고. 이제 항공편은, 항공은 이제 뭐 다 같이 가면 제일 좋겠죠. 다 같이 이렇게 같이 구매해 가지고 다 같이 가면 제일 좋겠는데, 음... 이제 각자 사정들이 다 다르시고 어, 옵션을 좀 달리 사용하시겠다는 하는 분들이 계실 수도 있습니다. 그래서 어, 8월 1일 날 시애틀에서 출발하고 8월 10일 날 인천에서 출발해서 저희와 같이 온다 어, 하는 경우에는 공동 구매를 하겠습니다. 그런데 또 누군가는 어, 저번에 학부모 회의 때도 한 번 얘기하신 것 같은데 마일리지를 이제 사용하실 수도 있다, 뭐 그런 얘기들을 하셨어서, 어, 그 이외의 것은 모두 그냥 개인 구매로 하겠습니다. 마일리지를 사용하신다든지, 아니면 어, 뭐 시애틀에서 출발하는 건 같이 출발하는데 거기서 돌아올 때는 나는 좀 다른 날짜로 오겠다 하는 거여도 개인 구매로. 또는 시애틀에 시애틀에서 내가 조금 일찍 출발하겠다 해도 개인 구매를 하는 걸로. 그렇게 해서 어, 정하겠습니다. 뭐 물론 공동 구매를 했을 때 저희가 자리를 어느 쪽으로 했다 하면은 최대한 붙어서 앉을 수 있겠지만, 뭐 그걸 장담하긴 참 어렵죠. 네, 그렇고요. 어... 참고로 11월 13일 기준으로 8월 10일, 8월 1일 날 출발해서 8월 10일 날 도착하는 항공편의 값이 어, 대한항공은 1,710불, 그다음에 델타는 1,710불, 그다음에 알래스카 2,400불 뭐 이래요. 예, 그래서 뭐 아마 뭐 대한항공으로 다 가게 되지 않을까 싶기도 합니다. 네, 근데 이제 각자 사정에 따라 좀 달라질 수 있겠죠. 네."
+  },
+  {
+   "h": "8. 순례 준비의 중요성 및 학생 주도 확정 절차",
+   "t": "어... 제일 중요한 거는 저희가 거기 가서 잘 지내다가 오는 것도 중요한데요. 제일 중요한 거는 저는 WYD는 준비가 필요하다고 생각합니다. 우리가 그래서 이제 1년 전부터 이제 이 참가 희망자도 받고 뭐 신청도 하고 이러는 거죠. 어, WYD를 가는 목적이 뭐 WYD 조직위원회에 이렇게 나와 있긴 하지만, 제가 생각하는 WYD의 목적은 청소년들이 어, 그곳에 참가해서 무언가 얻어 온다를 저는 넘어서야 된다고 생각하거든요. 어... 청소년들이 지금은 부모님들의 어떤 도움으로, 부모님들의 지원으로 어, 지금 신앙생활을 하고 있지만, 이 친구들이 이제 대학교를 가게 되면 부모님 손을 벗어난단 말이죠. 네, 잡고 싶어도 벗어난단 말이죠. 그러면 이 친구들은 이제 자기 스스로 신앙생활을 해야 됩니다. 근데 자기 스스로 신앙생활을 할 힘이 없으면 아... 안 하는 게 아니라 못 해요. 네. 아, 난 지금까지 부모님과 같이 성당을 왔는데 이제 대학생이 돼서 어... 그 힘이 없으면 어, 내가 어느 성당을 가야 되며, 내가 어, 가는 길, 뭐 이렇게 어디를 찾아가야 하며, 이런 것들 있잖아요. 그런 그런 힘들이 사실은 지금 시기에 저는 음, 어느 정도 힘을 쌓아야 된다고 생각합니다. 그런데 너무나도 저는 감사하게도 그게 이 WYD라는 거죠. 그래서 WYD가 아니라 WYD를 준비하는 시간. 네. 그래서 어떻게 보면 우리가 WYD에 가는 5일 또는 6일 정도는 음, 우리가 준비한 것들을 거기서 펼쳐 내러 가는 거고, 거기서 어떻게 펼쳐 내느냐는 우리가 이 시간 남은 250일을 어떻게 보내느냐에 있는 것 같습니다. 그래서 어, 제가 여러분들께 말씀, 보여드리진 않았지만 어... 참가자로 만약에 확정을 하신다면, 네, 확정을 하신다면 어, 이런 표현이 맞는지 모르겠지만 좀 각오하셔야 됩니다. 그러니까 어떤 생각을 제가 가지고 있냐면 WYD는 그때 시작되는 게 아니라 참가 확정을 내가 마음먹었을 그때부터 WYD는 시작이다라는 거죠. 네. 준비한 것을 거기 가서 우리가 어, 펼쳐 내는 것이니까. 그래서 저는 만약에 참가 확정을 할 때는 음... 이제 부모님들이 써주는 참가 확정서는 안 받을 거예요. 참가 확정서는 아이들이 직접 써서 저한테 직접 갖다 내는 걸로 시작하겠습니다. 한국어로 어렵다, 내가 밑에다 영어로 친절하게 써줄게. 어. 그래서 아무튼 여러분들이 어, 내가 참여하겠다. 그곳에서 무슨 일이 일어나든, 어떤 일이 벌어지든 나는 한번 참여해 보겠다. 어. 그 여러분들의 그 의사로 여러분들이 직접 작성해서 확정 신청서를 제출하고, 그리고 거기 확정 신청서를 여러분들이 잘 읽어보셔야 돼요. 제가, 제가 드리게 될 여러분들에게 드릴 확정 신청서 잘 읽어보세요. 왜냐면 음... 여러분들의 그 시간을 어... 이 WYD에 많이 써야 됩니다."
+  },
+  {
+   "h": "9. 사전 준비 프로그램 및 공동체 '원 팀(One Team)' 형성",
+   "t": "일단 WYD에 가려면 도대체 WYD가 일단 뭔지, 그리고 한국으로 가, 한국으로 WYD 가는데 한국은 뭐 여러분들이 다 알겠지만 한국은 어떤 나라인지뿐만 아니라 한국 가톨릭 교회는 어떤 곳인지. 그리고 거기에 잘 가서 잘 지내기 위해서 우리가 무엇을 준비해야 될 것인지, 이런 것들을 여러분들께 좀 레슨을 좀 할 거예요. 렉처를 한 서너 개 정도 할 겁니다. 그리고 시애틀 대교구에서 내년 봄에 WYD에 참가하는 사람들을 대상으로 행사가 하나 있어요. 네. WYD에 참가하는 시애틀 대교구의 어, 참가자들이 한데 모이는 행사가 있단 말이에요. 네, 거기에 또 참여해야 되고. 그건 아직 날짜가 결정되진 않았습니다. 그리고 어... 이제 우리가 가게 되는 것은 사실 뭐 한국 부분이 아니기 때문에 어, 저는 펀드레이징(Fundraising)도 좀 필요하다고 생각하는데, 이제 우리가 여행사를 어... 포, 그 하지 않기로 한 만큼 펀드레이징의 그 횟수는 어, 줄어들 겁니다. 사실 저는 여행사로 간다고 했을 때는 펀드레이징을 열 번까지도 하려고 했었습니다. 네. 그거는 부모님들이 하는 게 아니라 학생들이. 그런데 저희가 이 처치 스테이 홈스테이를 하게 되면서 어, 두 번에서 세 번 정도로 줄이려고 합니다. 그러나 음... 우리들이 만나서 사실은 여기에 이렇게 다 친한 친구들도 있고 하지만, 우리가 조금 더 원 팀(One Team)이 돼야 될 것 같아요. 여기에는 우리 타코마 성당 어, 이제 학생들도 있지만 우리 레이시 공동체에서 온 우리 선우, 노엘도 있단 말이지. 션도 있단 말이지. 그러니까 그냥 아무도 모른 채로 그냥 이렇게 가면 누군가는 소외되고, 그렇죠. 어, 누군가는 그냥, 그냥 있다가 그냥 오는 어, 상황이 될 수도 있기 때문에, 우리가 일단 아이스브레이킹(Icebreaking) 하는 시간도 가질 거고, 기도도 같이 하는 시간을 가질 거고, 또 처치 스테이 연습을 해 볼 수도 있겠다. 뭐 이곳이든 뭐 어디든. 그다음에 1박 2일, 뭘 1박 2일로 이제 부모님 빼놓고 우리끼리 어, 뭐 1박 2일로 어디 갔다 올 수도 있겠다. 거기 가서 뭐 WYD 관련해서 뭐 이야기를 나눌 수도 있고, 그다음에 거기에서 우리끼리 더 친해질 수도 있고, 하는 그런 준비들, 그런 준비들을 조금 생각하고 있습니다. 확정되진 않았지만, 네, 그런 것들을 생각하고 있습니다. 그래서 우리가 준비를 잘 해서 어, 우리, 우리 참가하는 사람들끼리 일단 원 팀이 돼야 거기 가서도 기쁘게 잘 지내다 올 수 있다는 거. 그래서 아무튼 또 지금은 이제 미사가 어, 이제 좀 줄었고 또 지금 어, 청소년 미사 시간도 바뀌긴 했지만 이제 새로 오셔서 이제 많은 것들이 회복하게 되면은 또 어, 주일학교 미사와 교리에 여러분들이 더 능동적으로 잘 참여할 수 있는 어, 그런 시간들도 좀 있으면 좋겠다. 그래서 그런 준비들을 지금은 생각하고 있습니다."
+  },
+  {
+   "h": "10. 예상 비용, 추가 경비 및 교구·본당 지원금 안내",
+   "t": "어... 일단 궁금하신 건 돈이 중요하시죠. 얼마, 참가비가 얼마인지가 좀 궁금하시죠, 일단은. 일단은 어... 비행기값 플러스 정말로 딱 기본으로만 한다면 비행기값 플러스 이 참가비입니다. 그러니까 1,700불 플러스 340불이거든요. 그러면은 그러면은 2,000, 2,100불이에요, 2,100불. 호우. 그 340이 하루당이 아니라 그 전체, 전체입니다, 전체. 네. 8월 3일부터 9일까지 전체. 네. 전체고. 밥, 밥도 줘요? 그렇죠. 네. 밥도 다 포함이 되는, 310만 원이 아니라 310불. 310불입니다. 310불. 하루가 아니고요? 네, 전체. 신부님, 거기에 모든 비용이 포함되네요. 모든 뭐, 자고 먹고 자고. 네, 다 포함이고. 교통비까지 다 포함되고. 보험도. 보험비도 포함이 돼요? 음. 그걸 저한테 묻지 마시고요. 조직위원회에. 왜냐면 내가 먹어보니까 한 번 식량이 그냥 만 원, 그러니까. 그러니까 그게 저희가 이제 저희가 참가비를 내지만 조직위원회에서 거기에서 이제 뭐 보조하는 거죠. 그리고 지금 이제 서울 대교구에 WYD를 위해서 이렇게 써주십시오 하시고 지금 기부하는 분들이 많습니다. 네. 네. 근데 지금 사실은 이 340불도 어, 저번 파티마에서 있었던 WYD보다도 이제 물가 상승률 때문에 더 오른 값입니다. 네. 그래서 어, 하루에 340불이 아니고요. 그 일정 전체 340불. 저번에 말씀 제가 그 보니까 이제 한 3,500불이 된다 얘기하셔가지고. 그 얘기한 거, 그것을 얘기한 것은 여행사로 갔을 때 얘기고. 아. 네, 여행사로 갔을 때. 근데 이제 어, 기본은 그렇지만 저희가 이제 이제 추가해야 될 비용들이 분명히 있는 거예요. 왜냐면 어, 저희가 일단 공, 제가 이제 생각했을 때는 비행기값으로 일단 비행기를 탔어요. 타서 내렸어요. 그러면은 이동을 해야죠. 이제 숙소나 뭐 이런 곳에 이동을 해야죠. 그럼 그 이동 비용. 만 원. 아니 그러니까 그런 거. 그다음에 뭐, 뭐 그다음에 버스. 어, 뭐 그렇지, 그렇지. 뭐 버스, 뭐 또는, 또는 뭐 지하철 탈 수도 있겠지. 근데 이제 어떨지 모르겠고. 근데, 근데 이제 그 당시에 그 그때 이제 도착할 당시에 그 공항이 이제 얼마나 이제 복잡할 거냐, 뭐 이런 것 때문에 어, 어떤 공동체는 아예 그냥 버스를 대절하기도 합니다. 네, 그러니까 그렇게, 뭐 그런 비용, 그다음에 이제 저희가 이제 거기에서 뭐 밥만 먹고 다닐 거 아니고, 혹시나 이제 막 너무 덥고 그러면 간식이나 뭐 음료나 이런 것들 먹을 거 아닙니까. 그런 비용들은 이제 여기서 포함은 아니니까 아마 그게 더 나갈 수 있겠다. 네, 우리, 우리 이 청소년. 아, 먹는 거 많습니다. 네, 그런 거. 그다음에 저는 마지막 이제 돌아오기 마지막 날 하루는 아예 그냥 놀다 오려고 생각하고 있거든요. 그래서 그 비용, 그리고 저는 그렇게 가는 비용보다도 여기서 준비, 우리가 준비할 때 어, 부담, 비용을 부담해야 되는 부분들도 분명히 좀 있을 거라고 생각합니다. 뭐, 뭐 이제 우리가 1박 2일 동안 어디 가게 되면은 뭐 거기 갔을 때 뭐, 뭐 사용 비용이라든지 부대 비용이나 뭐 이런 것들 다 하게 될 거고. 아무튼 그런 것들이 이, 이제 다 포함이 되겠죠. 그러면 이제 그만큼 우리가 얼마나 준비하느냐에 따라서 그만큼 이제 비용이 좀 더 올라가겠죠. 그러나 제가 어, 예상, 그리고 이제 뭐 각자 비상금도 좀 가져가야 될 거고, 뭐 이렇게 하면 그럼 그렇다고 해서 그 여행사에서 여행사에 문의했을 때 그 가격까지 나오진 않을 것 같다. 여행사에서 말했을 때는 4,800불 아니면 5,200불이었거든요. 네, 근데, 예, 근데 그 정도까지는 할 것 같진 않다. 네. 그래서 어, 그거는 제가 빠르게 계산해서 참가 확정서를 받을 때 여러분들이 얼마를 내셔야 하는지 내시면 좋겠다 하는 부분들은 음, 그때 말씀을 드리도록 하겠고요. 그리고 하나 말씀드리면은 이제 지원은 얼마나 할 거냐. 본당에서 지원, 교구에서 지원은 얼마나 할 거냐는 일단 음, 저희가 인솔자를 어, 세 명을 계획하고 있고, 그다음 저까지 이렇게 네 명이거든요. 그래서 그렇게 계획을 하고 있는데, 일단 교구 시애틀 교구에서 어, W 아, 그 청소년 분과, 시애틀 교구 청소년 분과에서 우리 본당에 어, 만 불(10,000불)을 지원해 주기로 했습니다. 만 불. 그래서 그 만 불을 가지고 이제 어, 우리가 또 이렇게 사용하는 데 좀 도움이 될 수 있을 것 같고. 본당에서도, 본당에서도 이제 지원금은 우리가 돈을 얼마나 책정하냐에 따라서 되겠지만, 제가 일단 여러분들한테 어, 이 정도는 일단은 지금 생각하셔야 된다고 하는 거는 비행기값, 그다음에 참가비 요 두 개. 요 두 개는 이제 개인으로 부담을 하는 게 좋을 것 같습니다. 네, 그러면 나머지 어떤 비용들이나 이런 것들은 저희가 최대한 지원하는 어, 생각으로 준비를 하겠다 이런 거죠. 그래서, 어... 네, 일단 돈과 관련해서 그렇습니다. 혹시 또 질문 있으실까요?"
+  },
+  {
+   "h": "11. 질의응답 1: 불참 학부모 공지 및 준비 모임 일정 조율",
+   "t": "네. 질문은 아니고 오늘 제가 알기로 참가 희망 한 그 학생과 학부모들의 거의 한 50%, 60% 밖에 안 이제 참석을 못 하신 걸로 알고 있는데, 오늘 이렇게 중요한 첫 그런 신부님 설명 같은 거를 지금 들을 기회가 없었던 거잖아요. 그 학부모들한테는 어떻게... 그 학부모들한테 제가 오늘 얘기한 걸 잘 정리해서 한번 올리겠습니다. 아, 정리해서요. 그러면 이제 어떤 이제 참가 확정 결정을 할 때 당연히 저희 우리 아이들의 의사가 가장 중요하겠지만 저희 학부모로서는 저희도 이제 뭐 금액적인 부분이나 뭐 일정이나 이런 것들을 다 전체적으로 이제 아이와 이제 같이 나누고 나서, 그렇죠, 예, 해야 되는데. 그 아까 이제 시간이나 이제 각오하셔야 될 겁니다라고 말씀을 해주셨는데, 그러면 좀 어떤 신부님께서 설명해주신 뭐 펀드레이징이나 뭐 기도 모임이나 이런 것들을 좀 이렇게 간략하게라도 몇 번 이렇게 참가해야 되고 뭐 한 달에 뭐 한 번씩 기도 모임을 한다든지 아이들이 모여서 이제 그런 것들을 조금 더 구체적으로 해 주시면 네, 그 결정 확정하는 데 있어서 좀 학부모로서는 도움이 많이 될 것 같습니다. 네, 네, 예. 어... 일단 음... 토요일하고 토요일 아니면 주일에만 이루어질 것 같아요. 근데 이제 학생들이 어, 뭐 저는 사실 잘 모르지만 이제 액티비티(Activity)나 아니면 토요일 일요일 날 해야 되는 것들이 분명히 좀 많을 거란 말이죠. 그래서 어, 뭐 날짜를 맞춰서 가장 많이 이렇게 참여할 수 있는 날짜로 이렇게 정하기는 하겠지만 또 그게 안 될 수도 있긴 할 것 같거든요. 그래서 좀 저는 좀 미리 미리미리 이렇게 날짜를 드리고, 이때 이때 좀 하면 이때 좀 하자 이렇게 말씀을 좀 드릴게요. 근데 어... 일단 제가 생각하는 거는 어... 12월 중순에 이제 사전 교육을 하는 걸 시작으로 이제 거의 매달 이제 모이게 될 것 같습니다. 한 달에 한 번 일단 어, 뭐 기도 모임이든 펀드레이징이든 뭐 이런 걸 하게 될 것 같고, 토요일 일요일 날 하게 될 것 같아요. 네. 그거는 제가 여러분들 참가 확정 신청서를 이제 여러분들께 드리기 전에 한번 그 일정들을 제가 좀 확정해서 여러분들께 드릴게요. 그러면은 또 음... 여러분들 일정을 좀 잘 조정하시는 데 도움이 될 수 있을 테니까. 그리고 제가 이제 저는 학부모가 아니기 때문에 제가 이렇게 딱 정했는데 이때는 학생들 공통적으로 뭔가 해야 돼서 많이 참여하기가 어려울 때가 있을 수도 있잖아요. 그러면은 당연히 조정해야죠. 네, 그런 것들은 이제 학부모님들께 또는 부모님들께 좀 이렇게 여쭤보면서 좀 확정을 하는 걸로 하겠습니다. 또 질문 있으세요?"
+  },
+  {
+   "h": "12. 질의응답 2: 현실적인 참여 여건과 신부님의 사목적 다짐",
+   "t": "이건 질문이라기보다 네. 현실적인 게 우리가 어쨌든 미사 시간이 토요일 날 있다 보니까 일요일이 되면은 미사 끝나고서 뭐 활동을 하는데, 일단 일요일은 거의 뭐 저 같은 경우도 제라 좀 해가지고 일요일은 좀 이게 가능한 때가 많아요. 거의 이렇고. 저 현실적으로 지금 거의 한 달 만에 지금 온 거 같습니다. 토요일에 좀 일이 있어요. 일도 있고 또 사회생활을 또 하다 보니까 그런 게 있어가지고, 예. 좀 힘들죠. 다. 그러니까 그냥 개인적인... 네, 네, 네. 아까 최선은 다 하겠지만 현실적으로 문제를 잘 말씀해 주니까. 네. 사실은 이제 WYD를 편하게 준비하면요, 사실 한없이 편하게 준비할 수 있어요. 예를 들어서 예를 들어서 우리는 얼마 지원할게, 여러분들 이 돈을 내세요, 그리고 8월 3일 날 모이세요, 그럼 우리 갑니다, 갔다가 옵니다, 이렇게 할 수 있어요. 근데 이게 제가 모르겠어요. 이게 이렇게, 그렇게 가는 게 전혀 이렇게 맞는 것 같지도 않고, 도움이 될 것 같지도 않고 하는 거예요. 아니, 저는 신부님 말씀 적극 동의합니다. 그게 맞는 거예요, 그게. 그래야지 이게 여행이 아니라 필그림 되려고 그러면 집, 진짜 맞으세요. 근데 이제는 제가 얘네들을 데리고 와야 되거든요. 왕복 한 시간 반 거리예요, 이게. 그래서 좀 애로사항이 좀 있어가지고. 힘들어 가지고. 맞아요. 사는 게 힘들다 보니까 그냥 좀, 네, 네. 그러니까, 어... 그렇죠. 맞아요. 그래서 사실 WYD를 준비하면서 어... 사실 저도 저도 사실 요거 이제 회의 한 거, 우리 준비위원회가 회의하고 그 일주일 보내고 이렇게 했잖아요. 요 이제 준비위원회도 구성해서 만날 때까지도 생각하고 막. 근데, 어... 저도 많이 내려놔야 되겠다는 생각이 듭니다. 어떤 아이들한테 뭘 이렇게 좀 정확하게 뭐 많은 것들을 좀 주고 싶다 하는 그런 욕심부터 시작해서, 이런 거를 하려면 부모님들이 좀 희생해야 될 뭐 이런 생각도 처음에 사실 했거든요. 근데 말씀하신 것처럼 사실 제가 여러분들 한 분 한 분의 어떤 뭐 가정적 상황이든 뭐 여러 가지 상황들을 제가 잘 모르잖아요. 그런데 이 어, 그런 공감 없이 그냥 여기 우리 WYD 잘 갔다 와야 되니까 여러분들 희생하세요라고 할 수도 사실은 없는 거죠. 예. 그러니까 저도 내려놓아야 할 연습을 저도 계속 해야 되는 거 같고, 그리고 뭐 예를 들어서 누군가 뭐 어떤 어떤 걸 우리가 해서 이렇게 모이자 했는데 못 모일 수도 있잖아요. 다 못 모일 수 있잖아요. 그럴 때 아, 그 친구 왔으면 좋았을 텐데 좀 아쉽다, 뭐 서운하다 뭐 이런 생각을 가질 수도 있겠지만 그것조차도 사실 내려놓고 그러면은 그 빠진 거를 어떻게 좀 좀 그 친구라도 개인적으로 좀 채워줄 수 있을까. 그런 생각들을 하는 해야 되겠다라는 마음으로 조금, 좀 바꿔 가는 중인 거 중이에요. 네. 그래서 우리가 완벽하게 준비할 수는 없지만 그리고 모든 거를 다 참여하기도 참 쉽지는 않겠지만 우리가 어쨌든 서로 그런 마음들을 잘 읽어 주고 하는 게 또 저는 이 WYD 준비하면서 우리가 얻어 가는 거라고 생각합니다. 뭐 학생들은 사실 지금 어떤 큰 개념이 잡혀 있지 않을 수 있어요, 이 WYD에 대한. 그런데 어, 준비를 하면서 분명히 힘들 수도 있고 또 중간에 안 가고 싶을 수도 있고. 음. 그럴 수도 있죠. 근데 그런 것들을 이제 서로서로 잘 이렇게 좀 다독여 가면서 어, 갔다 오면 사실은 저는 그것만으로도 이 친구들에게는 내가 느끼지 못할 수도 있지만 그런 큰 어떤 에너지를 내 안에, 뭐 그게 신앙적인 에너지든 어떤 것이든 간에 가질 수도 있을 거라는 생각이 들거든요. 그래서 음... 그런 마음으로 이렇게 좀 준비하고 여러분들께 제안도 하고 또 여러분들이 이제 어떤 권위하시는 거나 이런 것들도 최대한 반영해서 준비하는 걸로 하겠습니다. 모든 게 딱 100% 딱 준비해서 여러분들께 이렇게 할 거니까 앞으로 기간은 다 이렇게 합시다로 할 수도 없을 거 같아요. 네, 그래서 그런 부분들은 저도 여러분들을 이렇게 좀 많이 생각하고 기도하면서 어, 지낼 테니까 여러분들도 그런 마음으로 같이 좀 지내 주시면 좋을 것 같습니다. 일단 저는 가면 더 덥지만 즐거울 거 같다. 일단. 어, 많이 덥지만 즐거울 것 같다. 그리고 그리고 여러분들보다 제가 서울에서 많이 살아서 쥐구멍들 다 알아요. 더우면 막 어디 통해서 가자, 좀 시원한 데 이렇게 통해서 가자, 이렇게 할 수도 있고 하니까, 그런 부분들은 너무 어려워하지 않으면 좋겠다. 건강이 일단 제일 중요합니다. 또 질문 있으십니까?"
+  },
+  {
+   "h": "13. 질의응답 3: 참가 확정 신청 마감 기한 및 사전 준비 시작 시점",
+   "t": "어머님들 중에 따로 없으세요? 네. 오늘 어, 사실 많이들 못 오신 것 같아요. 사실 오늘 많이 이렇게 좀 못 오셔가지고 뭐 이따 오시려고 했는데 이제 뭐 지금 저쪽 뭐 길 상황 때문에 다시 돌아가는 분도 계시고 막. 네. 그래서 좀 그런데 아무튼 요런 내용들은 다시 한번 여러분들께 전달해 드리고, 사실 오늘 어, 더 많은 어떤 이렇게 질문이나 얘기들이 사실 나올 거라고 사실 생각했는데, 또 이제 제가 진행하면서 이제 느끼게 되는 거는 어... 그 이후에 이제 저희가 어떤 일정이나 아니면 참가 확정 신청서나 이런 것들을 여러분들께 드렸을 때 중간중간 질문이 더 많으실 거 같긴 해요. 네. 그런 부분들 이렇게 질문에 답변해 가면서 진행하는 게 좋을 거 같습니다. 네. 참가 확정 신청 마감은 어느 정도 어... 기간, 네. 대략적으로... 일단은 지금 참가 확정 신청서를 제가 만들기 전에 먼저 해야 될 거는 그 준비가 이러이러합니다를 먼저 제가 좀 만들어야 될 거 같거든요. 그래서 그거를 여러분들께 일단 드리고 참가 확정 신청서를 만드는 거는 그렇게 오래 걸리지 않을 거거든요. 그리고 내는 것도 사실 어, 그렇게 뭐 우리가 막 기한을 막 타이트하게 잡을 필요가 없을 것 같습니다. 왜냐면 처치 스테이나 홈스테이를 확정하려면, 하려면 내년 5월 31일까지만 되거든요. 근데 다만 우리가 조금 생각해야 될 거는 비행기값이 올라갈 수도 있다. 그러니까 그런 부분 때문에라도 좀 빨리 해야 되지 않을까 해서 1월 돼요. 1월 돼. 1월, 12월, 그러니까 1월 초까지 이렇게 내는 걸로 하는 게 어떨까요. 1월 초까지. 아, 그러면 그 1월 초까지는 어떤 사전 준비 모임이나 그런 것도 전혀... 12월에 사전 하신다고 하셨는데... 그렇죠, 그거 하긴 하죠. 근데 이제 그때 일단은 그때 일단 준비와 관련된 준비와 관련된 어떤 일단 메시지를 한번 드리고, 그다음에 사전 뭐 모임도 지금은 제가 이제 어, 뭐 12월 중순에 하려고 계획 중입니다 말씀드렸지만 물론 그건 다 확정이 되고 나서겠죠. 그래서 확정도 12월 그럼 12월 중순에 하게 되겠네요. 근데 이제 준비나 이런 것들이 제가 조금 저도 사실 좀 감이 좀 안 잡혀서. 예, 지금 최대한 빨리 해 가지고 드리고 이제 본격적인 준비는 이제 사전 이 교육이나 이런 것들 12월 중순이나 뭐 아니면은 늦으면 1월부터라도 하면 좋겠지만 그 전에 그런 인포메이션을 다 드리고 참가 확정을 다 하고 하는 건 12월 내로 다 끝내 볼게요. 네, 그러면 좋을 것 같습니다. 예, 뭐든지 간에 그냥 신부님께 던져 주시면 그러면 저희가 따라가다 정리하고 하면 좋을 것 같습니다. 네, 저도 2박 3일 캠프는 한, 한 40번 준비해 봤는데 이렇게 열흘 가는 거는 한 번도 준비해 본 적, 다른 나라로 가는 것도 준비해 본 적이 없어 가지고. 저 이게 보통 일은 아닙니다. 네, 그래서 아무튼 저도 이제 준비위원회랑 회의하면서 번복하는 거 별로 안 좋아하는데 번복을 그날만 거기서 몇 번 해 가지고. 아무튼 여러분들께 최대한 클리어하게 정해지는 것들을 이렇게 신속하게 말씀드릴 수 있게 좀 해 보겠습니다."
+  },
+  {
+   "h": "14. 질의응답 4: 인솔자 구성 현황 및 마무리 기도",
+   "t": "지금 인솔자가 총 세 명, 세 명으로 생각하고 있는데요. 네, 네. 뒤에 계신 우리 마리아 자매님은 레이시 공동체, 예, 저기 복사단 담당 및 전례분과장님이신데. 그래서 어, 저희 레이시 공동체에서 우리 자매님께서 이제 가시는 걸로 확정됐고요. 네. 그다음에 저희 타코마 성당에서는 남자 한 분, 여자 한 분을 이제 하고 있는데 제가 지금 컨택 중입니다. 그분들한테 지금 좀 부탁을 드리고, 예. 뭐 물론 영어를 좀 하시는, 일단 영어를 하셔서 여러분들과 좀 아이들과 소통할 수 있는 분으로 좀 지금 컨택을 하고 있고요. 빠른 시간 내에 결정을 그분들이 해 주시면은 여러분들께도 말씀드릴 수 있을 것 같습니다. 또, 또 준비해 오신 얘기... 없습니다. 그러면은 어, 오늘은 이 정도 하고요. 참가 확정 신청서를 이제 내게 되면은 참가 확정을 하신 분들의 부모님 톡방을 한번 만들려고 합니다. 그래서 거기에서 이제 일괄적으로 좀 이렇게 할 수 있게 그렇게 할 거고. 지금 그 이제 준비와 관련한 메시지들이나 확정 신청서와 관련된 메시지들은 저번에 우리 이렇게 개인적으로 드렸던 것처럼 개인 일단은 개인적으로 좀 드리겠습니다. 카톡을 보내드리는 걸로 그렇게 하겠습니다. 제가 더 해야 되는 말이 있나요? 그러면 마침 기도를 하도록 하겠습니다. 성부와 성자와 성령의 이름으로 아멘. 영광이 성부와 성자와 성령께 처음과 같이 이제와 항상 영원히 아멘. 성부와 성자와 성령의 이름으로 아멘. 감사합니다."
+  }
+ ]
+}
+];
+</script>
+
+<script>
+{
+  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const WK=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  const MONTH=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const audioSrc=a=>a.startsWith("embedded:")?(window.AUDIO&&AUDIO[a.slice(9)]||""):esc(a);
+  const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const blank='<span class="blank">To be added</span>';
+  const evs=SCHEDULE.map((e,i)=>{const d=parse(e.date);return Object.assign({},e,{i,d,diff:Math.round((d-today)/86400000)})}).sort((a,b)=>a.d-b.d);
+  let filter="all";
+  const card=e=>{
+    const past=e.diff<0;
+    const tag=e.diff===0?'<span class="tag today">Today</span>':past?'<span class="tag">Past</span>':'<span class="tag up">In '+e.diff+' day'+(e.diff===1?'':'s')+'</span>';
+    const meta=[e.time,e.place].filter(Boolean).map(esc).join(" · ");
+    return `<article class="ev${past?" past":""}" id="ev${e.i}">
+      <button class="head" aria-expanded="false" aria-controls="b${e.i}">
+        <span class="date"><div class="m">${MON[e.d.getMonth()]}</div><div class="d">${e.d.getDate()}</div><div class="w">${WK[e.d.getDay()]}</div></span>
+        <span class="info"><b>${esc(e.title)}</b>${e.titleKo?'<span class="ko">'+esc(e.titleKo)+'</span>':''}<span class="tags">${tag}${e.who?'<span class="tag">'+esc(e.who)+'</span>':''}${meta?'<span class="tag">'+meta+'</span>':''}</span></span>
+        ${chev}
+      </button>
+      <div class="body" id="b${e.i}">
+        <dl class="rows">
+          <dt>Date</dt><dd>${WK[e.d.getDay()].charAt(0)+WK[e.d.getDay()].slice(1).toLowerCase()}, ${MONTH[e.d.getMonth()]} ${e.d.getDate()}, ${e.d.getFullYear()}</dd>
+          <dt>Time</dt>${e.time?'<dd>'+esc(e.time)+'</dd>':'<dd class="blank">To be added</dd>'}
+          <dt>Place</dt>${e.place?'<dd>'+esc(e.place)+'</dd>':'<dd class="blank">To be added</dd>'}
+          <dt>Who</dt>${e.who?'<dd>'+esc(e.who)+'</dd>':'<dd class="blank">To be added</dd>'}
+        </dl>
+        <div class="det">
+          <h4>Details</h4>
+          ${e.audio?'<div class="audio"><div class="al"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Meeting recording</div><audio controls preload="metadata" src="'+audioSrc(e.audio)+'"></audio></div>':''}
+          ${e.details?'<p>'+esc(e.details)+'</p>':''}
+          ${(e.summary||[]).length?'<div class="kp"><div class="kh">Key points</div><ul>'+e.summary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':''}
+          ${(e.transcript||[]).length?'<details class="tr"><summary>Full meeting notes (Korean) · '+e.transcript.length+' sections</summary>'+e.transcript.map(x=>'<h5>'+esc(x.h)+'</h5><p>'+esc(x.t)+'</p>').join("")+'</details>':''}
+          ${!e.details&&!e.audio&&!(e.summary||[]).length&&!(e.transcript||[]).length?'<p class="blank">To be added</p>':''}
+        </div>
+      </div>
+    </article>`;
+  };
+  function render(){
+    const list=evs.filter(e=>filter==="all"||(filter==="up"?e.diff>=0:e.diff<0));
+    const up=list.filter(e=>e.diff>=0),past=list.filter(e=>e.diff<0).reverse();
+    let h="";
+    if(filter!=="past"){h+='<div class="group">Upcoming</div>'+(up.length?up.map(card).join(""):'<div class="empty">No upcoming events yet.<br>New meetings will appear here.</div>');}
+    if(filter!=="up"){h+='<div class="group">Past</div>'+(past.length?past.map(card).join(""):'<div class="empty">No past events.</div>');}
+    document.getElementById("list").innerHTML=h;
+    document.querySelectorAll(".ev .head").forEach(b=>b.addEventListener("click",()=>{
+      const ev=b.closest(".ev"),open=!ev.classList.contains("open");
+      ev.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
+    }));
+  }
+  document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+    filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
+  }));
+  if(document.readyState==="complete")render();else window.addEventListener("load",render);
+}
+</script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

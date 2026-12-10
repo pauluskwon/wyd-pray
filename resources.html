@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · WYD Pray</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<style>
+:root{--bg:#0d1226;--card:#151b36;--line:#2a3157;--ink:#f1ecdf;--soft:#b7b3a8;--gold:#e7b65a;--yellow:#f5cf5f}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1e;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 40% at 50% 0%,#1d2650 0%,var(--bg) 60%);padding:14px 16px 40px}
+.top{display:flex;align-items:center;height:48px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:rgba(231,182,90,.1)}
+h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.01em;font-weight:600;font-size:30px;line-height:1.05;text-align:center;color:var(--yellow)}
+.sub{margin:0 0 16px;text-align:center;font-size:14px;color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.chips button{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font:600 14px 'Source Sans 3',sans-serif;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;color:inherit;text-decoration:none}
+.item:hover{border-color:var(--gold)}
+.item:focus-visible,.chips button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.thumb{position:relative;flex:none;width:132px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1d2448 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:26px;border-radius:8px;background:rgba(229,72,59,.92);display:flex;align-items:center;justify-content:center}
+.dur{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;font-weight:600;padding:1px 5px;border-radius:5px}
+.no{position:absolute;left:5px;top:5px;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:var(--yellow);color:var(--bg);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ttl{font-size:15px;font-weight:600;line-height:1.3}
+.meta{font-size:13px;color:var(--soft)}
+.sum{margin:10px 0 0;font-size:14px;line-height:1.55;color:#e2ddd1}
+.sum b{color:var(--yellow);font-weight:600}
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 0 6px}
+.pager button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px 'Source Sans 3',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pager button[aria-current=page]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pinfo{margin:0;text-align:center;font-size:13px;color:var(--soft)}
+.empty{padding:22px 16px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:15px}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:#8f8b80}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+  </div>
+  <h1>Resources</h1>
+  <p class="sub">Videos and readings to prepare for Seoul</p>
+  <div class="chips" role="group" aria-label="Show resources">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="video" aria-pressed="false">Videos</button>
+    <button data-f="reading" aria-pressed="false">Readings</button>
+    <button data-f="website" aria-pressed="false">Websites</button>
+  </div>
+  <div id="list"></div>
+  <p class="foot">St. Paul Chong Hasang Korean Catholic Church</p>
+</div>
+
+<script>
+/* ============================================================
+   RESOURCES — add new ones at the bottom; numbers are given in order.
+   type: "video" | "reading" | "website"
+   youtube: the video id (the part after youtu.be/) — gives the thumbnail
+   duration: e.g. "29:18" (videos)   by: who made it
+   summary: 2–3 lines on what it is   why: one line on why to watch/read
+   ============================================================ */
+const RESOURCES = [
+  {
+    type: "video",
+    title: "Prepare for World Youth Day 2027: Complete Pilgrim's Guide",
+    by: "Fr. Daniel Seo",
+    url: "https://youtu.be/QgRTP03LAwA",
+    youtube: "QgRTP03LAwA",
+    duration: "29:18",
+    summary: "The history of WYD, the theme “Take courage!”, the Korean Church built on the courage of its martyrs and saints, and the official Aug 3–8 schedule.",
+    why: "Watch before our first lesson."
+  },
+  {
+    type: "video",
+    title: "Why You Should Attend World Youth Day in 2027",
+    by: "Diocese of Springfield in Illinois",
+    url: "https://youtu.be/6EvURd4rqCk",
+    youtube: "6EvURd4rqCk",
+    duration: "2:26",
+    summary: "A short invitation to WYD Seoul 2027 and its theme “Take courage! I have overcome the world,” answering one question: why should you go?",
+    why: "A quick watch to share with friends and family."
+  },
+  {
+    type: "video",
+    title: "Preparing for World Youth Day 2027 in Seoul, South Korea",
+    by: "EWTN News",
+    url: "https://www.youtube.com/watch?v=FtA4-xAz7Q4",
+    youtube: "FtA4-xAz7Q4",
+    duration: "4:28",
+    summary: "At the 2025 Jubilee of Youth in Rome, a member of the Seoul WYD organizing committee shares what pilgrims can expect in Seoul and how best to prepare.",
+    why: "Tips straight from the people organizing WYD."
+  },
+  {
+    type: "video",
+    title: "WYD Seoul 2027 Official Theme Song M/V (Classic Ver.)",
+    by: "WYD Seoul 2027",
+    url: "https://www.youtube.com/watch?v=Y0nIdfhrK0Y",
+    youtube: "Y0nIdfhrK0Y",
+    duration: "4:36",
+    summary: "The official WYD Seoul 2027 theme song, sung by the WYD Seoul 2027 Choir and Orchestra, filmed at Myeongdong Cathedral, Gahoe-dong Church and the Seosomun Shrine museum.",
+    why: "Learn the song we will sing together in Seoul."
+  },
+  {
+    type: "video",
+    title: "Video Message of the Holy Father to Young People on the Opening of Registration for WYD Seoul 2027",
+    by: "WYD Seoul 2027",
+    url: "https://www.youtube.com/watch?v=C4z6E30dEwY",
+    youtube: "C4z6E30dEwY",
+    duration: "2:42",
+    summary: "As registration opens, the Pope personally invites young people to Seoul, not just to see a new city but to set out on a pilgrimage of faith, friendship and hope.",
+    why: "Hear the Holy Father's invitation in his own words."
+  }
+];
+</script>
+<script>
+{
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const NAME={video:"Video",reading:"Reading",website:"Website"};
+  const ICON={reading:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
+              website:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'};
+  const items=RESOURCES.map((r,i)=>Object.assign({n:i+1},r));
+  let f="all";
+  function card(r){
+    const yt=r.youtube?/^[\w-]{6,20}$/.test(r.youtube)?r.youtube:"":"";
+    const bg=yt?' style="background-image:url(https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg)"':'';
+    const inner=yt?'<span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'+(r.duration?'<span class="dur">'+esc(r.duration)+'</span>':''):(ICON[r.type]||ICON.website);
+    const meta=[r.by,NAME[r.type],r.duration&&r.type==="video"?Math.round(r.duration.split(":").reduce((a,b)=>a*60+ +b,0)/60)+" min":""].filter(Boolean).map(esc).join(" · ");
+    const safeUrl=/^https?:\/\//i.test(r.url||"")?esc(r.url):"#";
+    return '<a class="item" href="'+safeUrl+'" target="_blank" rel="noopener"><div class="row"><span class="thumb"'+bg+'>'+inner+'<span class="no">'+r.n+'</span></span><div class="txt"><div class="ttl">'+esc(r.title)+'</div><div class="meta">'+meta+'</div></div></div>'+
+      (r.summary||r.why?'<p class="sum">'+esc(r.summary)+(r.why?' <b>'+esc(r.why)+'</b>':'')+'</p>':'')+'</a>';
+  }
+  const PER=4; let page=1;
+  const arrow=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';
+  function render(){
+    const list=items.filter(r=>f==="all"||r.type===f);
+    const pages=Math.max(1,Math.ceil(list.length/PER)); page=Math.min(page,pages);
+    const shown=list.slice((page-1)*PER,page*PER);
+    let h=list.length?shown.map(card).join(""):'<div class="empty">Nothing here yet.</div>';
+    if(pages>1){
+      h+='<nav class="pager" aria-label="Pages"><button data-p="'+(page-1)+'" aria-label="Previous page"'+(page===1?' disabled':'')+'>'+arrow(-1)+'</button>';
+      for(let i=1;i<=pages;i++)h+='<button data-p="'+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';
+      h+='<button data-p="'+(page+1)+'" aria-label="Next page"'+(page===pages?' disabled':'')+'>'+arrow(1)+'</button></nav>';
+      h+='<p class="pinfo">'+((page-1)*PER+1)+'–'+Math.min(page*PER,list.length)+' of '+list.length+'</p>';
+    }
+    const el=document.getElementById("list"); el.innerHTML=h;
+    el.querySelectorAll(".pager button").forEach(b=>b.addEventListener("click",()=>{
+      page=+b.dataset.p; render();
+      const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(".chips").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    }));
+  }
+  document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{
+    f=b.dataset.f;page=1;document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
+  }));
+  render();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

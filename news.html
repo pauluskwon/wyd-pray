@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News &amp; Sharing · WYD Pray</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Source+Sans+3:wght@400;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<style>
+:root{--bg:#0d1226;--card:#151b36;--line:#2a3157;--ink:#f1ecdf;--soft:#b7b3a8;--gold:#e7b65a;--yellow:#f5cf5f;--blue:#7ea2ee;--rose:#e89aa8}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1e;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 40% at 50% 0%,#1d2650 0%,var(--bg) 60%);padding:14px 16px 40px}
+.top{display:flex;align-items:center;height:48px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{background:rgba(231,182,90,.1)}
+h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.01em;font-weight:600;font-size:30px;line-height:1.05;text-align:center;color:var(--yellow)}
+.sub{margin:0 0 16px;text-align:center;font-size:14px;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.seg button{min-height:42px;border:0;border-radius:10px;background:none;font:600 15px 'Source Sans 3',sans-serif;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chips button{min-height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;font:600 14px 'Source Sans 3',sans-serif;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--yellow);color:var(--yellow)}
+button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.card.pin{border-color:var(--gold)}
+.ch{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 16px;cursor:pointer}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:6px}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.parents{border-color:rgba(126,162,238,.6);color:var(--blue)}
+.tag.students{border-color:rgba(232,154,168,.6);color:var(--rose)}
+.tag.all{border-color:rgba(245,207,95,.6);color:var(--yellow)}
+.new{background:var(--yellow);color:var(--bg);font-weight:600;font-size:11px;padding:1px 7px;border-radius:6px;letter-spacing:.04em}
+.t{font-size:17px;font-weight:600;line-height:1.3;margin:0 0 4px}
+.x{font-size:14px;line-height:1.5;color:#d9d4c8;margin:0}
+.more{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--gold)}
+.full{display:none;padding:0 16px 16px;font-size:15px;line-height:1.6;white-space:pre-line;border-top:1px solid var(--line);padding-top:12px}
+.card.open .full{display:block}.card.open .more{display:none}
+.q{background:linear-gradient(160deg,#1f2750,#151b36);border:1px solid var(--gold);border-radius:18px;padding:16px;margin-bottom:14px}
+.q .k{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:6px}
+.q p.big{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.3;color:var(--yellow);margin:0}
+.post{padding:14px 16px}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:21px;line-height:1.35;margin:0}
+.who{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--soft)}
+.av{width:28px;height:28px;border-radius:50%;background:#2a3157;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;color:var(--ink)}
+.sample{font-size:11px;font-weight:600;letter-spacing:.06em;color:#8f8b80;text-transform:uppercase;margin-bottom:8px}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1px dashed var(--gold);color:var(--gold);font-weight:600;font-size:15px;margin-top:4px;text-align:center;padding:8px 12px}
+.empty{padding:22px 16px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:15px}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:#8f8b80}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+  </div>
+  <h1>News &amp; Sharing</h1>
+  <p class="sub">Updates from the committee and our journey together</p>
+  <div class="seg" role="group" aria-label="Section">
+    <button data-tab="notices" aria-pressed="true">Notices</button>
+    <button data-tab="sharing" aria-pressed="false">Sharing</button>
+  </div>
+  <div class="chips" role="group" aria-label="Show for">
+    <button data-a="everyone" aria-pressed="true">All</button>
+    <button data-a="parents" aria-pressed="false">Parents</button>
+    <button data-a="students" aria-pressed="false">Students</button>
+  </div>
+  <div id="list"></div>
+  <p class="foot">St. Paul Chong Hasang Korean Catholic Church</p>
+</div>
+
+<script>
+/* ============================================================
+   NOTICES — newest first. for: "everyone" | "parents" | "students"
+   pinned: true keeps it on top. Lines in "body" show when tapped.
+   ============================================================ */
+const NOTICES = [
+  { date:"2026-12-09", for:"everyone", pinned:true,
+    title:"Preliminary meeting summary and recording",
+    preview:"Missed the Nov 21 meeting? The key points and the full recording are now in Schedule.",
+    body:"Open Schedule › Preliminary Meeting to find:\n• Key points in English\n• The full 41-minute recording\n• The complete meeting notes in Korean" },
+  { date:"2026-12-09", for:"parents",
+    title:"Confirmation form: target early January",
+    preview:"Students fill out and hand in the form themselves. Flight prices may rise, so please talk it over at home soon.",
+    body:"Father will share the preparation plan first, then the confirmation form.\nStudents write and submit the form themselves.\nThe church stay / homestay deadline is May 31, 2027, but flights may get more expensive, so the target is early January." },
+  { date:"2026-12-09", for:"students",
+    title:"First preparation session in mid-December",
+    preview:"Monthly gatherings on Saturday or Sunday begin soon. Exact date coming shortly.",
+    body:"We will meet about once a month (Saturday or Sunday) for lessons, prayer and fundraising.\nThe exact dates will be posted in Schedule." }
+];
+
+/* ============================================================
+   SHARING — this month's question and the answers people send.
+   The posts below are SAMPLES to show the look (sample:true).
+   ============================================================ */
+const QUESTION = { month:"December", text:"Why do I want to go to WYD Seoul?",
+  note:"Students and parents each share a few lines. Answers are read together at the next meeting." };
+const POSTS = [
+  { from:"students", name:"A student", text:"I didn't know what WYD was until the meeting. Now I'm curious to meet people from other countries.", sample:true },
+  { from:"parents", name:"A parent", text:"We started praying one decade of the Rosary together at dinner.", sample:true }
+];
+</script>
+<script>
+{
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fmt=s=>{const[y,m,d]=s.split("-").map(Number);return MON[m-1]+" "+d};
+  const daysAgo=s=>{const[y,m,d]=s.split("-").map(Number);const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(y,m-1,d))/86400000)};
+  const LBL={everyone:"Everyone",parents:"Parents",students:"Students"};
+  const TAG={everyone:"all",parents:"parents",students:"students"};
+  let tab="notices",aud="everyone";
+  function notices(){
+    const list=NOTICES.filter(n=>aud==="everyone"||n.for===aud||n.for==="everyone").sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.date.localeCompare(a.date));
+    if(!list.length)return '<div class="empty">No notices yet.</div>';
+    return list.map((n,i)=>`<article class="card${n.pinned?" pin":""}"><button class="ch" aria-expanded="false">
+      <div class="mrow">${n.pinned?'<span style="color:var(--gold);font-weight:600">Pinned</span>':""}<span class="tag ${TAG[n.for]}">${LBL[n.for]}</span><span>${fmt(n.date)}</span>${daysAgo(n.date)<=7?'<span class="new">NEW</span>':""}</div>
+      <p class="t">${esc(n.title)}</p><p class="x">${esc(n.preview)}</p>${n.body?'<span class="more">Read more ›</span>':""}
+    </button>${n.body?'<div class="full">'+esc(n.body)+'</div>':""}</article>`).join("");
+  }
+  function sharing(){
+    const posts=POSTS.filter(p=>aud==="everyone"||p.from===aud);
+    let h=`<div class="q"><div class="k">This month's question · ${esc(QUESTION.month)}</div><p class="big">${esc(QUESTION.text)}</p><p class="x" style="margin-top:8px">${esc(QUESTION.note)}</p></div>`;
+    h+=posts.length?posts.map(p=>`<article class="card"><div class="post">${p.sample?'<div class="sample">Sample post</div>':""}<p class="quote">“${esc(p.text)}”</p><div class="who"><span class="av">${esc((p.from==="parents"?"P":"S"))}</span>${esc(p.name)} · <span class="tag ${TAG[p.from]}">${LBL[p.from]}</span></div></div></article>`).join(""):'<div class="empty">No answers yet. Be the first to share.</div>';
+    h+='<div class="share">Send your answer to the committee by KakaoTalk — it will be posted here</div>';
+    return h;
+  }
+  function render(){
+    document.getElementById("list").innerHTML=tab==="notices"?notices():sharing();
+    document.querySelectorAll(".ch").forEach(b=>b.addEventListener("click",()=>{const c=b.closest(".card");if(!c.querySelector(".full"))return;const o=!c.classList.contains("open");c.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}));
+  }
+  const bind=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b);render()}));
+  bind(".seg button",b=>tab=b.dataset.tab);
+  bind(".chips button",b=>aud=b.dataset.a);
+  if(location.hash==="#sharing"){tab="sharing";document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tab==="sharing"))}
+  render();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

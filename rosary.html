@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Holy Rosary · WYD Pray</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<style>
+/* Matches the WYD Pray home screen: night navy, candle gold, bright yellow for "now" */
+:root{color-scheme:dark;
+--bg:#0d1226;--ink:#f1ecdf;--soft:#b7b3a8;
+--blue:#e7b65a;--bar:transparent;--line:#2a3157;
+--bead:#4a5590;--done:#a8823a;--rose:#f5cf5f;--card:#151b36;
+--out:#0a0e1e;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--out);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.app{max-width:440px;margin:0 auto;min-height:100dvh;background:radial-gradient(120% 45% at 50% 0%,#1d2650 0%,var(--bg) 62%);display:flex;flex-direction:column;position:relative}
+@media(min-width:520px){.app{min-height:calc(100dvh - 40px);margin:20px auto;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #00000066}}
+.top{background:var(--bar);color:var(--ink);padding:calc(var(--st) + 10px) 12px 6px 8px}
+.top .row1{display:flex;align-items:center;gap:4px}
+.top h1{font:600 26px/1.1 'Lexend',system-ui,sans-serif;letter-spacing:-.01em;margin:0;flex:1;color:var(--rose)}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:transparent;color:var(--blue);display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ib:active,.ib:hover{background:rgba(231,182,90,.12)}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0 12px}
+.chip{font-size:13px;font-weight:600;padding:4px 12px;border-radius:14px;background:rgba(231,182,90,.14);border:1px solid rgba(231,182,90,.45);color:#f3d08a;font-family:inherit;cursor:pointer;min-height:30px}
+.fig{position:relative;height:clamp(190px,30dvh,250px);margin:10px 0 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.b{cursor:pointer;fill:var(--bead);transition:fill .3s}
+.b.done{fill:var(--done)}.b.on{fill:var(--rose)}.b.off{opacity:.22;cursor:default}
+.halo{fill:var(--rose);opacity:.25}
+.chain{fill:none;stroke:var(--line);stroke-width:1.5}
+.cross{fill:var(--blue)}.cross.on{fill:var(--rose)}
+.card{flex:1;margin:10px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 20px;display:flex;flex-direction:column}
+.where{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.where b{color:var(--rose);font-weight:600}
+.myst{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--rose);background:var(--bg);border-radius:0 10px 10px 0;font-size:14px;line-height:1.4}
+.myst span{color:var(--soft)}
+.card h2{font:600 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:14px 0 8px;color:var(--rose)}
+.times{align-self:flex-start;margin:0 0 12px;padding:6px 16px;border-radius:999px;background:var(--rose);color:var(--bg);font:600 18px 'Source Sans 3',sans-serif;letter-spacing:.02em}
+.text{font:500 22px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-line}
+.text em{color:var(--soft)}
+.big .text{font-size:26px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:12px 14px calc(var(--sb) + 12px);margin-top:10px}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:0 2px 12px}
+.prog i{display:block;height:100%;background:var(--rose);transition:width .3s}
+.nav{display:flex;gap:10px}
+.nav button{font:600 17px 'Source Sans 3',sans-serif;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 20px}
+.nav .next{flex:1;background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.nav button:disabled{opacity:.35}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+/* bottom sheets */
+.scrim{position:fixed;inset:0;background:#05091acc;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,440px);transform:translate(-50%,105%);z-index:10;background:var(--card);border-top:1px solid var(--blue);border-radius:22px 22px 0 0;max-height:86dvh;overflow-y:auto;padding:8px 20px calc(var(--sb) + 22px);transition:transform .3s}
+.sheet.open{transform:translate(-50%,0)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sheet h3{font:600 28px/1.1 'Cormorant Garamond',Georgia,serif;margin:6px 0 14px;display:flex;justify-content:space-between;align-items:center;color:var(--rose)}
+.sheet h3 button{font:600 15px 'Source Sans 3',sans-serif;border:0;background:none;color:var(--blue);min-height:44px;cursor:pointer}
+.lab{font-size:13px;color:var(--soft);margin:16px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+.seg button{font:600 15px/1.25 'Source Sans 3',sans-serif;min-height:52px;padding:8px 6px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button small{display:block;font-size:12px;color:var(--soft);font-weight:400;margin-top:2px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.seg button[aria-pressed=true] small{color:inherit;opacity:.8}
+.decname{font:italic 500 21px 'Cormorant Garamond',Georgia,serif;color:var(--soft);margin-top:8px}
+.sheet ol{padding-left:1.3em;margin:0}.sheet li{margin:5px 0;font-size:15px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{font:500 20px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-line;margin:8px 0 0}
+.reset{width:100%;font:600 15px 'Source Sans 3',sans-serif;min-height:48px;margin-top:18px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--rose);cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="row1">
+      <a class="ib" href="index.html" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <h1>Holy Rosary</h1>
+      <button class="ib" id="openGuide" aria-label="Prayers and guide"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 21H20"/></svg></button>
+      <button class="ib" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </div>
+    <div class="chips"><button class="chip" id="chipSet"></button><button class="chip" id="chipLen"></button></div>
+  </header>
+
+  <div class="fig"><svg id="beads" viewBox="0 0 300 460" role="img" aria-label="Rosary beads showing your place"></svg></div>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="where"><span id="where"></span><b id="count"></b></div>
+    <div class="myst" id="myst" hidden></div>
+    <h2 id="title"></h2>
+    <div class="times" id="times" hidden></div>
+    <div class="text" id="text"></div>
+  </section>
+
+  <div class="foot">
+    <div class="prog"><i id="bar"></i></div>
+    <div class="nav">
+      <button id="prev" aria-label="Previous prayer">Back</button>
+      <button id="next" class="next">Next prayer</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="setSheet" aria-label="Settings">
+  <div class="grab"></div>
+  <h3>Settings <button data-close>Done</button></h3>
+  <div class="lab">How much to pray</div>
+  <div class="seg" id="lens">
+    <button data-l="5">Full Rosary<small>5 decades</small></button>
+    <button data-l="1">One decade<small>Sign, Creed, then the decade</small></button>
+  </div>
+  <div class="lab">Mysteries</div>
+  <div class="seg" id="sets"></div>
+  <div id="decs" hidden>
+    <div class="lab">Which mystery</div>
+    <div class="seg" style="--n:5">
+      <button data-d="0">1st</button><button data-d="1">2nd</button><button data-d="2">3rd</button><button data-d="3">4th</button><button data-d="4">5th</button>
+    </div>
+    <div class="decname" id="decname"></div>
+  </div>
+  <div class="lab">Text size</div>
+  <div class="seg" id="sizes"><button data-z="0">Normal</button><button data-z="1">Large</button></div>
+  <p class="note" id="today"></p>
+  <button class="reset" id="reset">Start over</button>
+</section>
+
+<section class="sheet" id="guideSheet" aria-label="Prayers and guide">
+  <div class="grab"></div>
+  <h3>How to pray <button data-close>Close</button></h3>
+  <ol>
+    <li>On the crucifix: the Sign of the Cross and the Apostles' Creed.</li>
+    <li>Full Rosary: on the first large bead, the Our Father; on the three small beads, three Hail Marys for faith, hope and charity; then the Glory Be.</li>
+    <li>Each decade: announce the mystery, one Our Father, ten Hail Marys, the Glory Be and the Fatima Prayer.</li>
+    <li>To close: the Hail, Holy Queen, the closing prayer and the Sign of the Cross.</li>
+  </ol>
+  <p class="note">Joyful: Mon, Sat · Sorrowful: Tue, Fri · Glorious: Wed, Sun · Luminous: Thu</p>
+  <div class="lab">All prayers</div>
+  <div id="all"></div>
+  <p class="note">Tap a bead to jump there · swipe the card left or right · your place is remembered on this device.</p>
+</section>
+
+<script>
+{
+const P={
+sign:["Sign of the Cross","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."],
+creed:["Apostles' Creed","I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father almighty; from there He will come to judge the living and the dead.\nI believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."],
+our:["Our Father","Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven.\nGive us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."],
+hail:["Hail Mary","Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."],
+glory:["Glory Be","Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen."],
+fatima:["Fatima Prayer","O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially those in most need of thy mercy."],
+queen:["Hail, Holy Queen","Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ."],
+close:["Closing Prayer","Let us pray. O God, whose only begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we beseech Thee, that meditating upon these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."]
+};
+const M={
+joyful:{name:"Joyful",days:"Mon · Sat",list:[["The Annunciation","Humility","Luke 1:26–38"],["The Visitation","Love of neighbor","Luke 1:39–56"],["The Nativity","Poverty of spirit","Luke 2:1–20"],["The Presentation in the Temple","Obedience","Luke 2:22–38"],["The Finding of Jesus in the Temple","Joy in finding Jesus","Luke 2:41–52"]]},
+luminous:{name:"Luminous",days:"Thu",list:[["The Baptism of Jesus in the Jordan","Openness to the Holy Spirit","Matthew 3:13–17"],["The Wedding at Cana","To Jesus through Mary","John 2:1–11"],["The Proclamation of the Kingdom","Repentance and trust in God","Mark 1:14–15"],["The Transfiguration","Desire for holiness","Matthew 17:1–8"],["The Institution of the Eucharist","Adoration","Matthew 26:26–28"]]},
+sorrowful:{name:"Sorrowful",days:"Tue · Fri",list:[["The Agony in the Garden","Sorrow for sin","Matthew 26:36–46"],["The Scourging at the Pillar","Purity","Mark 15:15"],["The Crowning with Thorns","Courage","Matthew 27:27–31"],["The Carrying of the Cross","Patience","Luke 23:26–32"],["The Crucifixion","Perseverance","Luke 23:33–46"]]},
+glorious:{name:"Glorious",days:"Wed · Sun",list:[["The Resurrection","Faith","Mark 16:1–7"],["The Ascension","Hope","Luke 24:46–53"],["The Descent of the Holy Spirit","Love of God","Acts 2:1–4"],["The Assumption of Mary","Grace of a happy death","Revelation 12:1"],["The Coronation of Mary","Trust in Mary's intercession","Revelation 12:1"]]}
+};
+const BYDAY=["glorious","joyful","sorrowful","glorious","luminous","sorrowful","joyful"];
+const ORD=["First","Second","Third","Fourth","Fifth"];
+const INT=["for an increase of faith","for an increase of hope","for an increase of charity"];
+const $=id=>document.getElementById(id);
+
+/* state */
+let st={set:BYDAY[new Date().getDay()],cur:0,len:5,dec:0,big:0};
+try{const v=JSON.parse(localStorage.getItem("rosary-v3"));if(v&&M[v.set]&&(v.len===1||v.len===5)&&v.dec>=0&&v.dec<5)st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("rosary-v3",JSON.stringify(st))}catch(e){}};
+
+/* steps: full rosary, or one decade (Sign, Creed, straight to the decade) */
+let S=[],first={},last={};
+function build(){
+  S=[];
+  S.push({k:"sign",bead:"cross",sec:"Opening"},{k:"creed",bead:"cross",sec:"Opening"});
+  if(st.len===5){
+    S.push({k:"our",bead:"p0",sec:"Opening"});
+    S.push({k:"hail",bead:"p1",beads:["p1","p2","p3"],sec:"Opening",times:3,note:"for an increase of faith, hope and charity"});
+    S.push({k:"glory",bead:"p4",sec:"Opening"});
+  }
+  (st.len===5?[0,1,2,3,4]:[st.dec]).forEach(d=>{
+    const big=d===0?"p4":"L"+d;
+    S.push({k:"ann",bead:big,d},{k:"our",bead:big,d});
+    const ten=[];for(let i=0;i<10;i++)ten.push("d"+d+"-"+i);
+    S.push({k:"hail",bead:"d"+d+"-0",beads:ten,d,times:10});
+    S.push({k:"glory",bead:"d"+d+"-9",d},{k:"fatima",bead:"d"+d+"-9",d});
+  });
+  S.push({k:"queen",bead:"medal",sec:"Closing"},{k:"close",bead:"medal",sec:"Closing"},{k:"sign",bead:"cross2",sec:"Closing"});
+  first={};last={};
+  S.forEach((s,i)=>{(s.beads||[s.bead==="cross2"?"cross":s.bead]).forEach(b=>{if(!(b in first))first[b]=i;last[b]=i})});
+}
+build();
+if(!(st.cur>=0&&st.cur<S.length))st.cur=0;
+
+/* rosary drawing */
+const svg=$("beads");
+const cx=150,cy=150,R=118,N=55;
+let h='<circle class="chain" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/><line class="chain" x1="150" y1="268" x2="150" y2="420"/><circle class="halo" id="halo" r="14" cx="-50" cy="-50"/>';
+let slot=1;
+const pos=j=>{const a=(90+j*360/N)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+const bead=(id,x,y,r)=>'<circle class="b" data-b="'+id+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>';
+for(let d=0;d<5;d++){
+  for(let i=0;i<10;i++){const[x,y]=pos(slot++);h+=bead("d"+d+"-"+i,x,y,5.4)}
+  if(d<4){const[x,y]=pos(slot++);h+=bead("L"+(d+1),x,y,8.8)}
+}
+h+='<path class="b" data-b="medal" d="M150 256 l12 12 l-12 12 l-12 -12z"/>';
+h+=bead("p4",150,300,8.8)+bead("p3",150,322,5.4)+bead("p2",150,338,5.4)+bead("p1",150,354,5.4)+bead("p0",150,378,8.8);
+h+='<path class="cross" data-b="cross" style="cursor:pointer" d="M146 398h8v14h12v8h-12v32h-8v-32h-12v-8h12z"/>';
+svg.innerHTML=h;
+const halo=$("halo");
+
+/* settings controls */
+const sets=$("sets"),lens=$("lens"),decs=$("decs"),sizes=$("sizes");
+sets.innerHTML=Object.keys(M).map(k=>'<button data-s="'+k+'">'+M[k].name+'<small>'+M[k].days+'</small></button>').join("");
+$("today").textContent="Today is "+new Date().toLocaleDateString("en-US",{weekday:"long"})+" — traditionally the "+M[BYDAY[new Date().getDay()]].name+" Mysteries.";
+$("all").innerHTML=["sign","creed","our","hail","glory","fatima","queen","close"].map(k=>"<details><summary>"+P[k][0]+"</summary><p>"+P[k][1]+"</p></details>").join("");
+
+function render(){
+  const s=S[st.cur],set=M[st.set];
+  const press=(box,attr,val)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===String(val)));
+  press(sets,"s",st.set);press(lens,"l",st.len);press(decs,"d",st.dec);press(sizes,"z",st.big);
+  decs.hidden=st.len!==1;
+  $("decname").textContent=set.list[st.dec][0];
+  $("chipSet").textContent=set.name+" Mysteries";
+  $("chipLen").textContent=st.len===5?"Full Rosary":"One decade · "+ORD[st.dec];
+  document.body.classList.toggle("big",!!st.big);
+  let title,text;
+  if(s.k==="ann"){
+    const m=set.list[s.d];
+    title="The "+ORD[s.d]+" "+set.name+" Mystery";
+    text=m[0]+"\n\n<em>Fruit of the mystery: "+m[1]+"\nRead and reflect: "+m[2]+"\n\nPause for a moment and picture the scene.</em>";
+  }else{
+    title=P[s.k][0];text=P[s.k][1];
+    if(s.note)text="<em>Offered "+s.note+".</em>\n\n"+text;
+  }
+  $("where").textContent=s.d!=null?(st.len===5?"Decade "+(s.d+1)+" of 5":"One decade · "+ORD[s.d]+" Mystery"):s.sec;
+  $("count").textContent=s.n?s.n+" of "+s.of:(s.times?"× "+s.times:"");
+  const tm=$("times");tm.hidden=!s.times;if(s.times)tm.textContent="Pray "+s.times+" times";
+  $("title").textContent=title;
+  $("text").innerHTML=text; /* fixed text defined above */
+  const my=$("myst");
+  if(s.d!=null&&s.k!=="ann"){const m=set.list[s.d];my.hidden=false;my.innerHTML="<b>"+ORD[s.d]+" "+set.name+":</b> "+m[0]+" · <span>"+m[1]+"</span>"}
+  else my.hidden=true;
+  $("bar").style.width=((st.cur+1)/S.length*100)+"%";
+  $("prev").disabled=st.cur===0;
+  $("next").textContent=st.cur===S.length-1?"Finish · Amen":"Next prayer";
+  const cb=s.bead==="cross2"?"cross":s.bead;
+  svg.querySelectorAll("[data-b]").forEach(el=>{
+    const b=el.dataset.b;
+    el.classList.toggle("off",!(b in first));
+    const on=s.beads?s.beads.includes(b):b===cb;
+    el.classList.toggle("on",on);
+    el.classList.toggle("done",!on&&st.cur>last[b]);
+  });
+  const el=svg.querySelector('[data-b="'+cb+'"]');
+  if(s.beads){halo.setAttribute("r",0)}
+  else if(el){const bb=el.getBBox();halo.setAttribute("cx",bb.x+bb.width/2);halo.setAttribute("cy",bb.y+bb.height/2);halo.setAttribute("r",Math.max(bb.width,bb.height)/2+6)}
+  save();
+}
+const go=i=>{st.cur=Math.max(0,Math.min(S.length-1,i));render()};
+$("next").onclick=()=>go(st.cur===S.length-1?0:st.cur+1);
+$("prev").onclick=()=>go(st.cur-1);
+svg.onclick=e=>{const el=e.target.closest("[data-b]");if(el&&el.dataset.b in first)go(first[el.dataset.b])};
+const pick=(box,fn)=>box.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset)};
+pick(sets,d=>{st.set=d.s;render()});
+pick(lens,d=>{if(+d.l!==st.len){st.len=+d.l;build();go(0)}});
+pick(decs,d=>{if(d.d!=null&&+d.d!==st.dec){st.dec=+d.d;build();go(0)}});
+pick(sizes,d=>{st.big=+d.z;render()});
+$("reset").onclick=()=>{go(0);closeAll()};
+
+/* sheets */
+const scrim=$("scrim");
+const openSheet=id=>{closeAll();$(id).classList.add("open");scrim.classList.add("open")};
+function closeAll(){document.querySelectorAll(".sheet.open").forEach(s=>s.classList.remove("open"));scrim.classList.remove("open")}
+$("openSet").onclick=$("chipSet").onclick=$("chipLen").onclick=()=>openSheet("setSheet");
+$("openGuide").onclick=()=>openSheet("guideSheet");
+scrim.onclick=closeAll;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
+
+/* keys and swipe */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeAll();return}
+  if(document.querySelector(".sheet.open"))return;
+  if(e.target.closest("button,summary,a")&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(st.cur+1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();go(st.cur-1)}
+});
+let tx=null,ty=0;const card=$("card");
+card.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+card.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(st.cur+(dx<0?1:-1));tx=null});
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

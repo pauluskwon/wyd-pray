@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYD Prayer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WYD Pray">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css">
+<style>
+:root{--bg:#0d1226;--card:#151b36;--line:#2a3157;--ink:#f1ecdf;--soft:#b7b3a8;--gold:#e7b65a;--yellow:#f5cf5f;--fs:18px}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1e;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100svh;background:radial-gradient(120% 40% at 50% 0%,#1d2650 0%,var(--bg) 60%);padding:14px 16px 32px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px}
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.sz{display:flex;gap:6px}
+.sz button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
+.sz button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+h1{margin:6px 0 14px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.01em;font-weight:600;font-size:30px;line-height:1.05;text-align:center;color:var(--yellow)}
+.list{display:flex;flex-direction:column;gap:12px;flex:1}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:calc((100svh - 150px) / 3 - 8px);min-height:180px;transition:border-color .2s}
+.card.open{height:auto;border-color:var(--gold)}
+.head{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px 10px;width:100%}
+.head:focus-visible,.sz button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(231,182,90,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.ttl{flex:1;display:flex;flex-direction:column;gap:1px}
+.ttl b{font-size:16px;line-height:1.25;font-weight:600}
+.ttl span{font-size:13px;color:var(--soft)}
+.chev{flex:none;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.body{flex:1;overflow:hidden;padding:2px 20px 0 60px;font-size:16px;line-height:1.6;color:#d9d4c8;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%);cursor:pointer}
+.card.open .body{padding:6px 20px 20px;font-size:var(--fs);line-height:1.7;color:var(--ink);-webkit-mask-image:none;mask-image:none;cursor:auto}
+.body p{margin:0 0 1em;white-space:pre-line}
+.body h3{margin:0 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--yellow)}
+.resp{margin:0 0 .3em!important}
+.resp.l::before{content:"○ ";color:var(--gold)}
+.resp.a{font-weight:600;color:var(--yellow);margin-bottom:.9em!important}
+.resp.a::before{content:"◎ ";color:var(--gold)}
+.note{font-size:13px;color:var(--soft);font-style:italic}
+.more{all:unset;position:absolute;left:0;right:0;bottom:0;padding:22px 0 12px;background:linear-gradient(180deg,rgba(21,27,54,0),#151b36 55%);text-align:center;font-size:13px;font-weight:600;color:var(--gold);cursor:pointer}
+.card.open .more{display:none}
+.saint{padding:14px 0 2px;border-top:1px solid var(--line)}
+.saint:first-child{border-top:0;padding-top:0}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sh .num{width:28px;height:28px;font-size:13px}
+.sh .ttl b{font-size:16px;color:var(--yellow)}
+.card:not(.open) .sh .num,.card:not(.open) .body h3{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+    <div class="sz" role="group" aria-label="Text size">
+      <button data-s="16" aria-label="Smaller text">A−</button>
+      <button data-s="18" aria-label="Normal text">A</button>
+      <button data-s="22" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+  <h1>WYD Prayer</h1>
+  <div class="list">
+  <article class="card" id="p1">
+    <button class="head" aria-expanded="false" aria-controls="b1">
+      <span class="num">1</span>
+      <span class="ttl"><b>Official Prayer for World Youth Day Seoul 2027</b><span>공식기도문</span></span>
+      <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="body" id="b1">
+<p>Loving Lord of all young people,
+we thank you for inviting us into your infinite love and mercy.
+Our Father, we entrust ourselves to you.
+May young people everywhere be comforted in the embrace of your Church,
+and come to share deeply in the joy of communion and unity.</p>
+<p>Lord Jesus Christ, you overcome the world, both now and forever.
+May all people discover the hope that lies in your call to take courage,
+realizing that the cross of love and forgiveness is the true victory over the world.</p>
+<p>O Holy Spirit, Flame of Love,
+by your wondrous hand
+you have sown the seeds of faith in Korea.
+Kindle the flame of the Korean martyrs' faith in our hearts,
+making us into disciples who live out the gospel of peace, love, and truth.</p>
+<p>Lord, we pray that through this pilgrim journey of World Youth Day
+we may listen to each other, discern your will,
+and become a synodal Church, walking together with all of God's people. Amen.</p>
+<p class="resp l">Our Lady of mercy and peace,</p>
+<p class="resp a">pray for us.</p>
+<p class="resp l">Holy patrons of World Youth Day Seoul 2027,</p>
+<p class="resp a">pray for all young people.</p>
+    </div>
+    <button class="more" tabindex="-1" aria-hidden="true">Tap to read the full prayer</button>
+  </article>
+  <article class="card" id="p2">
+    <button class="head" aria-expanded="false" aria-controls="b2">
+      <span class="num">2</span>
+      <span class="ttl"><b>Prayer for the Preparation of WYD Seoul 2027</b><span>준비기도문 · Prayer for the Youth</span></span>
+      <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="body" id="b2">
+<h3>Prayer for the Youth</h3>
+<p>Loving Father of all young people,
+help those whom you created in your image
+come to know the love that led you to give your only Son.
+Give them the grace of meeting Jesus Christ
+so that they may love all they meet in their lives.</p>
+<p>Gather the young people you so love into your Church,
+led by the Holy Spirit,
+so they can experience your mercy.
+Help us be with them in their struggles and pain,
+welcome them into the Church,
+and accompany them in the work of spreading the gospel.</p>
+<p>Just as you saved the world
+through the cross and resurrection of your Son,
+use WYD Seoul 2027 to rekindle the flames of their faith,
+renew your Church and the world,
+and spread the gospel to the ends of the earth. Amen.</p>
+<p class="resp l">Holy Mary, patron of the Catholic Church in Korea,</p>
+<p class="resp a">pray for our young people.</p>
+<p class="resp l">All the martyrs and saints of Korea,</p>
+<p class="resp a">pray for us.</p>
+<p class="note">Approved by Peter Archbishop Chung, January 23, 2024</p>
+    </div>
+    <button class="more" tabindex="-1" aria-hidden="true">Tap to read the full prayer</button>
+  </article>
+  <article class="card" id="p3">
+    <button class="head" aria-expanded="false" aria-controls="b3">
+      <span class="num">3</span>
+      <span class="ttl"><b>Prayers to the Patron Saints of WYD Seoul 2027</b><span>수호성인 기도문 5종</span></span>
+      <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="body" id="b3">
+<div class="saint">
+<div class="sh"><span class="num">①</span><span class="ttl"><b>Saint John Paul II</b><span>성 요한 바오로 2세 교황</span></span></div>
+<p>Merciful Lord,
+hear the intercession of Saint John Paul II,
+who found hope in young people
+and called them together in the Church.
+Grant that we too may proclaim the joy of the Gospel to the whole world
+and help build a world
+where the culture of life may flourish.
+Amen.</p>
+</div>
+<div class="saint">
+<div class="sh"><span class="num">②</span><span class="ttl"><b>Saint Andrew Kim Taegon and companions</b><span>성 김대건 안드레아 사제와 동료 순교자들</span></span></div>
+<p>Lord, source of all truth,
+you led Saint Andrew Kim Taegon, in response to your love,
+to reveal your glory through martyrdom.
+Grant that we too, following your word, “Take courage,”
+may overcome every fear
+and boldly bear witness to Christ
+with fervent love.
+Amen.</p>
+</div>
+<div class="saint">
+<div class="sh"><span class="num">③</span><span class="ttl"><b>Saint Frances Xavier Cabrini</b><span>성 프란체스카 사베리아 카브리니</span></span></div>
+<p>Lord of all peoples,
+as we remember Saint Frances Xavier Cabrini,
+who became a mother to migrants
+and showed the world an example of hospitality,
+grant that we may recognize you in those who are strangers to us,
+break down the walls of prejudice and discrimination,
+and build bridges that bring people together.
+Amen.</p>
+</div>
+<div class="saint">
+<div class="sh"><span class="num">④</span><span class="ttl"><b>Saint Josephine Bakhita</b><span>성 요세피나 바키타</span></span></div>
+<p>Lord, source of all hope,
+as we remember Saint Josephine Bakhita,
+who, even amid the suffering of slavery,
+came to know your love and bore witness to hope,
+grant that we may uphold one another's dignity and freedom,
+break the chains of hatred and violence,
+and bring the light of hope to the world.
+Amen.</p>
+</div>
+<div class="saint">
+<div class="sh"><span class="num">⑤</span><span class="ttl"><b>Saint Carlo Acutis</b><span>성 가롤로(카를로) 아쿠티스</span></span></div>
+<p>Lord,
+in the Eucharist you call us to yourself,
+and through the life of Saint Carlo Acutis
+you have revealed the immeasurable richness of your love.
+Grant that we may always love you and our neighbors,
+make right use of new tools,
+and joyfully proclaim the Gospel in the world.
+Amen.</p>
+</div>
+
+    </div>
+    <button class="more" tabindex="-1" aria-hidden="true">Tap to read the full prayer</button>
+  </article>
+  </div>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  function toggle(c){
+    var open=!c.classList.contains('open');
+    cards.forEach(function(x){x.classList.remove('open');x.querySelector('.head').setAttribute('aria-expanded','false');});
+    if(open){
+      c.classList.add('open');c.querySelector('.head').setAttribute('aria-expanded','true');
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    }
+  }
+  cards.forEach(function(c){
+    c.querySelector('.head').addEventListener('click',function(){toggle(c);});
+    c.querySelector('.more').addEventListener('click',function(){toggle(c);});
+    c.querySelector('.body').addEventListener('click',function(){if(!c.classList.contains('open'))toggle(c);});
+  });
+  var btns=[].slice.call(document.querySelectorAll('.sz button'));
+  function set(v){
+    document.documentElement.style.setProperty('--fs',v+'px');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===String(v));});
+    try{localStorage.setItem('wyd-fs',v);}catch(e){}
+  }
+  var saved=18;try{saved=+localStorage.getItem('wyd-fs')||18;}catch(e){}
+  set(saved);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.s);});});
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

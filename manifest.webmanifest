@@ -1,6 +1,6 @@
 {
-  "name": "WYD Pray",
-  "short_name": "WYD Pray",
+  "name": "WYD & Tacoma",
+  "short_name": "WYD & Tacoma",
   "description": "Prayer and pilgrimage app for WYD Seoul 2027",
   "start_url": "./index.html",
   "scope": "./",

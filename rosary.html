@@ -135,8 +135,6 @@ details p{font:500 20px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-
     </div>
     <div class="decname" id="decname"></div>
   </div>
-  <div class="lab">Text size</div>
-  <div class="seg" id="sizes"><button data-z="0">Normal</button><button data-z="1">Large</button></div>
   <p class="note" id="today"></p>
   <button class="reset" id="reset">Start over</button>
 </section>
@@ -226,7 +224,7 @@ svg.innerHTML=h;
 const halo=$("halo");
 
 /* settings controls */
-const sets=$("sets"),lens=$("lens"),decs=$("decs"),sizes=$("sizes");
+const sets=$("sets"),lens=$("lens"),decs=$("decs");
 sets.innerHTML=Object.keys(M).map(k=>'<button data-s="'+k+'">'+M[k].name+'<small>'+M[k].days+'</small></button>').join("");
 $("today").textContent="Today is "+new Date().toLocaleDateString("en-US",{weekday:"long"})+" — traditionally the "+M[BYDAY[new Date().getDay()]].name+" Mysteries.";
 $("all").innerHTML=["sign","creed","our","hail","glory","fatima","queen","close"].map(k=>"<details><summary>"+P[k][0]+"</summary><p>"+P[k][1]+"</p></details>").join("");
@@ -234,12 +232,12 @@ $("all").innerHTML=["sign","creed","our","hail","glory","fatima","queen","close"
 function render(){
   const s=S[st.cur],set=M[st.set];
   const press=(box,attr,val)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===String(val)));
-  press(sets,"s",st.set);press(lens,"l",st.len);press(decs,"d",st.dec);press(sizes,"z",st.big);
+  press(sets,"s",st.set);press(lens,"l",st.len);press(decs,"d",st.dec);
   decs.hidden=st.len!==1;
   $("decname").textContent=set.list[st.dec][0];
   $("chipSet").textContent=set.name+" Mysteries";
   $("chipLen").textContent=st.len===5?"Full Rosary":"One decade · "+ORD[st.dec];
-  document.body.classList.toggle("big",!!st.big);
+  document.body.classList.remove("big");
   let title,text;
   if(s.k==="ann"){
     const m=set.list[s.d];
@@ -281,7 +279,6 @@ const pick=(box,fn)=>box.onclick=e=>{const b=e.target.closest("button");if(b)fn(
 pick(sets,d=>{st.set=d.s;render()});
 pick(lens,d=>{if(+d.l!==st.len){st.len=+d.l;build();go(0)}});
 pick(decs,d=>{if(d.d!=null&&+d.d!==st.dec){st.dec=+d.d;build();go(0)}});
-pick(sizes,d=>{st.big=+d.z;render()});
 $("reset").onclick=()=>{go(0);closeAll()};
 
 /* sheets */

@@ -56,6 +56,9 @@ a{color:#f1ecdf;text-decoration:none}a:hover{color:#ffffff}
 
 /* menu buttons: gold circles */
 .menu{grid-auto-rows:1fr}
+/* tiles keep one fixed size: labels stay on one line, so a font loading late cannot change the height */
+.tile{height:clamp(70px,10.5svh,116px) !important;min-height:0 !important;overflow:hidden}
+.tile>span:last-child{font-size:min(15px,3.7vw) !important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tile{background:rgba(231,182,90,.07) !important;border:1.5px solid rgba(231,182,90,.75) !important;border-radius:20px !important;transition:transform .12s,background .12s}
 .tile:active{transform:scale(.97);background:rgba(231,182,90,.16) !important}
 .tile>span:first-child{background:#e7b65a !important;box-shadow:0 0 0 5px rgba(231,182,90,.18)}
@@ -197,6 +200,9 @@ html[lang=ko] .ttl{font-feature-settings:'lnum' 1}
   function fit(){const c=$("ic");document.documentElement.style.setProperty("--ic",c.hidden?"0px":(c.offsetHeight+8)+"px")}
   $("icX").addEventListener("click",fit);
   show(); fit();
+  /* measure again once fonts and images are in, and after coming back to this page */
+  addEventListener("load",fit); addEventListener("pageshow",fit); addEventListener("resize",fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 }
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>

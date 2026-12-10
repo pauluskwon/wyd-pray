@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-ko="묵주기도">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -84,13 +84,14 @@ details p{font:500 20px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-
 .note{font-size:13px;color:var(--soft);margin:12px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 <div class="app">
   <header class="top">
     <div class="row1">
       <a class="ib" href="index.html" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
-      <h1>Holy Rosary</h1>
+      <h1 data-ko="묵주기도">Holy Rosary</h1>
       <button class="ib" id="openGuide" aria-label="Prayers and guide"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 21H20"/></svg></button>
       <button class="ib" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     </div>
@@ -110,7 +111,7 @@ details p{font:500 20px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-
   <div class="foot">
     <div class="prog"><i id="bar"></i></div>
     <div class="nav">
-      <button id="prev" aria-label="Previous prayer">Back</button>
+      <button id="prev" aria-label="Previous prayer"></button>
       <button id="next" class="next">Next prayer</button>
     </div>
   </div>
@@ -120,38 +121,38 @@ details p{font:500 20px/1.55 'Cormorant Garamond',Georgia,serif;white-space:pre-
 
 <section class="sheet" id="setSheet" aria-label="Settings">
   <div class="grab"></div>
-  <h3>Settings <button data-close>Done</button></h3>
-  <div class="lab">How much to pray</div>
+  <h3><span data-ko="설정">Settings</span> <button data-close data-ko="완료">Done</button></h3>
+  <div class="lab" data-ko="기도 분량">How much to pray</div>
   <div class="seg" id="lens">
-    <button data-l="5">Full Rosary<small>5 decades</small></button>
-    <button data-l="1">One decade<small>Sign, Creed, then the decade</small></button>
+    <button data-l="5" data-ko="5단 전체<small>묵주기도 5단</small>">Full Rosary<small>5 decades</small></button>
+    <button data-l="1" data-ko="한 단<small>성호경, 사도신경 후 바로 한 단</small>">One decade<small>Sign, Creed, then the decade</small></button>
   </div>
-  <div class="lab">Mysteries</div>
+  <div class="lab" data-ko="신비">Mysteries</div>
   <div class="seg" id="sets"></div>
   <div id="decs" hidden>
-    <div class="lab">Which mystery</div>
+    <div class="lab" data-ko="몇 단">Which mystery</div>
     <div class="seg" style="--n:5">
-      <button data-d="0">1st</button><button data-d="1">2nd</button><button data-d="2">3rd</button><button data-d="3">4th</button><button data-d="4">5th</button>
+      <button data-d="0" data-ko="1단">1st</button><button data-d="1" data-ko="2단">2nd</button><button data-d="2" data-ko="3단">3rd</button><button data-d="3" data-ko="4단">4th</button><button data-d="4" data-ko="5단">5th</button>
     </div>
     <div class="decname" id="decname"></div>
   </div>
   <p class="note" id="today"></p>
-  <button class="reset" id="reset">Start over</button>
+  <button class="reset" id="reset" data-ko="처음부터 다시">Start over</button>
 </section>
 
 <section class="sheet" id="guideSheet" aria-label="Prayers and guide">
   <div class="grab"></div>
-  <h3>How to pray <button data-close>Close</button></h3>
+  <h3><span data-ko="바치는 방법">How to pray</span> <button data-close data-ko="닫기">Close</button></h3>
   <ol>
-    <li>On the crucifix: the Sign of the Cross and the Apostles' Creed.</li>
-    <li>Full Rosary: on the first large bead, the Our Father; on the three small beads, three Hail Marys for faith, hope and charity; then the Glory Be.</li>
-    <li>Each decade: announce the mystery, one Our Father, ten Hail Marys, the Glory Be and the Fatima Prayer.</li>
-    <li>To close: the Hail, Holy Queen, the closing prayer and the Sign of the Cross.</li>
+    <li data-ko="십자가에서: 성호경과 사도신경.">On the crucifix: the Sign of the Cross and the Apostles' Creed.</li>
+    <li data-ko="5단 전체: 첫 번째 큰 알에서 주님의 기도, 작은 알 세 개에서 믿음·희망·사랑을 위해 성모송 세 번, 그다음 영광송.">Full Rosary: on the first large bead, the Our Father; on the three small beads, three Hail Marys for faith, hope and charity; then the Glory Be.</li>
+    <li data-ko="각 단: 신비를 묵상하고, 주님의 기도 한 번, 성모송 열 번, 영광송, 구원을 비는 기도.">Each decade: announce the mystery, one Our Father, ten Hail Marys, the Glory Be and the Fatima Prayer.</li>
+    <li data-ko="마칠 때: 성모 찬송, 마침 기도, 성호경.">To close: the Hail, Holy Queen, the closing prayer and the Sign of the Cross.</li>
   </ol>
-  <p class="note">Joyful: Mon, Sat · Sorrowful: Tue, Fri · Glorious: Wed, Sun · Luminous: Thu</p>
-  <div class="lab">All prayers</div>
+  <p class="note" data-ko="환희의 신비: 월·토 · 고통의 신비: 화·금 · 영광의 신비: 수·일 · 빛의 신비: 목">Joyful: Mon, Sat · Sorrowful: Tue, Fri · Glorious: Wed, Sun · Luminous: Thu</p>
+  <div class="lab" data-ko="모든 기도문">All prayers</div>
   <div id="all"></div>
-  <p class="note">Tap a bead to jump there · swipe the card left or right · your place is remembered on this device.</p>
+  <p class="note" data-ko="묵주알을 누르면 그 기도로 이동해요 · 카드를 좌우로 밀어도 돼요 · 기도하던 자리는 이 기기에 저장돼요.">Tap a bead to jump there · swipe the card left or right · your place is remembered on this device.</p>
 </section>
 
 <script>
@@ -172,6 +173,25 @@ luminous:{name:"Luminous",days:"Thu",list:[["The Baptism of Jesus in the Jordan"
 sorrowful:{name:"Sorrowful",days:"Tue · Fri",list:[["The Agony in the Garden","Sorrow for sin","Matthew 26:36–46"],["The Scourging at the Pillar","Purity","Mark 15:15"],["The Crowning with Thorns","Courage","Matthew 27:27–31"],["The Carrying of the Cross","Patience","Luke 23:26–32"],["The Crucifixion","Perseverance","Luke 23:33–46"]]},
 glorious:{name:"Glorious",days:"Wed · Sun",list:[["The Resurrection","Faith","Mark 16:1–7"],["The Ascension","Hope","Luke 24:46–53"],["The Descent of the Holy Spirit","Love of God","Acts 2:1–4"],["The Assumption of Mary","Grace of a happy death","Revelation 12:1"],["The Coronation of Mary","Trust in Mary's intercession","Revelation 12:1"]]}
 };
+const PK={
+sign:["성호경","성부와 성자와 성령의 이름으로.\n아멘."],
+creed:["사도신경","전능하신 천주 성부\n천지의 창조주를 저는 믿나이다.\n그 외아들 우리 주 예수 그리스도님\n성령으로 인하여 동정 마리아께 잉태되어 나시고\n본시오 빌라도 통치 아래서 고난을 받으시고\n십자가에 못 박혀 돌아가시고 묻히셨으며\n저승에 가시어 사흗날에 죽은 이들 가운데서 부활하시고\n하늘에 올라 전능하신 천주 성부 오른편에 앉으시며\n그리로부터 산 이와 죽은 이를 심판하러 오시리라 믿나이다.\n성령을 믿으며\n거룩하고 보편된 교회와 모든 성인의 통공을 믿으며\n죄의 용서와 육신의 부활을 믿으며\n영원한 삶을 믿나이다.\n아멘."],
+our:["주님의 기도","하늘에 계신 우리 아버지,\n아버지의 이름이 거룩히 빛나시며\n아버지의 나라가 오시며\n아버지의 뜻이 하늘에서와 같이\n땅에서도 이루어지소서!\n오늘 저희에게 일용할 양식을 주시고\n저희에게 잘못한 이를 저희가 용서하오니\n저희 죄를 용서하시고\n저희를 유혹에 빠지지 않게 하시고\n악에서 구하소서.\n아멘."],
+hail:["성모송","은총이 가득하신 마리아님, 기뻐하소서!\n주님께서 함께 계시니 여인 중에 복되시며\n태중의 아들 예수님 또한 복되시나이다.\n천주의 성모 마리아님,\n이제와 저희 죽을 때에\n저희 죄인을 위하여 빌어주소서.\n아멘."],
+glory:["영광송","영광이 성부와 성자와 성령께\n처음과 같이 이제와 항상 영원히.\n아멘."],
+fatima:["구원을 비는 기도","예수님, 저희 죄를 용서하시며\n저희를 지옥 불에서 구하시고\n연옥 영혼을 돌보시며\n가장 버림받은 영혼을 돌보소서."],
+queen:["성모 찬송","○ 모후이시며 사랑이 넘친 어머니,\n우리의 생명, 기쁨, 희망이시여,\n● 당신 우러러 하와의 그 자손들이\n눈물을 흘리며 부르짖나이다,\n슬픔의 골짜기에서.\n○ 우리들의 보호자 성모님,\n불쌍한 저희를\n인자로운 눈으로 굽어보소서.\n● 귀양살이 끝날 때에\n당신의 아들 우리 주 예수님 뵙게 하소서.\n너그러우시고 자애로우시며\n오! 아름다우신 동정 마리아님.\n○ 천주의 성모님, 저희를 위하여 빌어 주시어\n● 그리스도께서 약속하신 영원한 생명을 얻게 하소서."],
+close:["마침 기도","기도합시다.\n하느님,\n외아드님께서 삶과 죽음과 부활로\n저희에게 영원한 구원을 마련해 주셨나이다.\n복되신 동정 마리아와 함께 이 신비를 묵상하며\n묵주 기도를 바치오니\n저희가 그 가르침을 따라\n영원한 생명을 얻게 하소서.\n우리 주 그리스도를 통하여 비나이다.\n◎ 아멘."]
+};
+const MK={
+joyful:{name:"환희의 신비",days:"월 · 토",list:[["마리아께서 예수님을 잉태하심","겸손","루카 1,26-38"],["마리아께서 엘리사벳을 찾아보심","이웃 사랑","루카 1,39-56"],["마리아께서 예수님을 낳으심","마음의 가난","루카 2,1-20"],["마리아께서 예수님을 성전에 바치심","순명","루카 2,22-38"],["마리아께서 잃으셨던 예수님을 성전에서 찾으심","예수님을 찾는 기쁨","루카 2,41-52"]]},
+luminous:{name:"빛의 신비",days:"목",list:[["예수님께서 세례 받으심","성령께 마음을 엶","마태 3,13-17"],["예수님께서 카나에서 첫 기적을 행하심","마리아를 통하여 예수님께","요한 2,1-11"],["예수님께서 하느님 나라를 선포하심","회개와 하느님께 대한 신뢰","마르 1,14-15"],["예수님께서 거룩하게 변모하심","거룩함을 향한 갈망","마태 17,1-8"],["예수님께서 성체성사를 세우심","성체 흠숭","마태 26,26-28"]]},
+sorrowful:{name:"고통의 신비",days:"화 · 금",list:[["예수님께서 우리를 위하여 피땀 흘리심","죄에 대한 통회","마태 26,36-46"],["예수님께서 우리를 위하여 매 맞으심","정결","마르 15,15"],["예수님께서 우리를 위하여 가시관 쓰심","용기","마태 27,27-31"],["예수님께서 우리를 위하여 십자가 지심","인내","루카 23,26-32"],["예수님께서 우리를 위하여 십자가에 못 박혀 돌아가심","끝까지 견디는 믿음","루카 23,33-46"]]},
+glorious:{name:"영광의 신비",days:"수 · 일",list:[["예수님께서 부활하심","믿음","마르 16,1-7"],["예수님께서 승천하심","희망","루카 24,46-53"],["예수님께서 성령을 보내심","하느님 사랑","사도 2,1-4"],["예수님께서 마리아를 하늘에 불러올리심","선종의 은총","묵시 12,1"],["예수님께서 마리아께 천상 모후의 관을 씌우심","성모님의 전구에 대한 신뢰","묵시 12,1"]]}
+};
+const KO=()=>window.LANG==="ko";
+const PP=()=>KO()?PK:P, MM=()=>KO()?MK:M;
+const WKO=["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
 const BYDAY=["glorious","joyful","sorrowful","glorious","luminous","sorrowful","joyful"];
 const ORD=["First","Second","Third","Fourth","Fifth"];
 const INT=["for an increase of faith","for an increase of hope","for an increase of charity"];
@@ -225,39 +245,45 @@ const halo=$("halo");
 
 /* settings controls */
 const sets=$("sets"),lens=$("lens"),decs=$("decs");
-sets.innerHTML=Object.keys(M).map(k=>'<button data-s="'+k+'">'+M[k].name+'<small>'+M[k].days+'</small></button>').join("");
-$("today").textContent="Today is "+new Date().toLocaleDateString("en-US",{weekday:"long"})+" — traditionally the "+M[BYDAY[new Date().getDay()]].name+" Mysteries.";
-$("all").innerHTML=["sign","creed","our","hail","glory","fatima","queen","close"].map(k=>"<details><summary>"+P[k][0]+"</summary><p>"+P[k][1]+"</p></details>").join("");
+function statics(){
+const MX=MM(),PX=PP(),wd=new Date().getDay();
+sets.innerHTML=Object.keys(M).map(k=>'<button data-s="'+k+'">'+MX[k].name+'<small>'+MX[k].days+'</small></button>').join("");
+$("today").textContent=KO()?"오늘은 "+WKO[wd]+", "+MX[BYDAY[wd]].name+"를 바치는 날이에요.":"Today is "+new Date().toLocaleDateString("en-US",{weekday:"long"})+" — traditionally the "+M[BYDAY[wd]].name+" Mysteries.";
+$("all").innerHTML=["sign","creed","our","hail","glory","fatima","queen","close"].map(k=>"<details><summary>"+PX[k][0]+"</summary><p>"+PX[k][1]+"</p></details>").join("");
+}
+statics();
+window.addEventListener("langchange",()=>{statics();render()});
 
 function render(){
-  const s=S[st.cur],set=M[st.set];
+  const s=S[st.cur],set=MM()[st.set],PX=PP(),ko=KO();
   const press=(box,attr,val)=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===String(val)));
   press(sets,"s",st.set);press(lens,"l",st.len);press(decs,"d",st.dec);
   decs.hidden=st.len!==1;
   $("decname").textContent=set.list[st.dec][0];
-  $("chipSet").textContent=set.name+" Mysteries";
-  $("chipLen").textContent=st.len===5?"Full Rosary":"One decade · "+ORD[st.dec];
+  $("chipSet").textContent=ko?set.name:set.name+" Mysteries";
+  $("chipLen").textContent=ko?(st.len===5?"5단 전체":"한 단 · "+(st.dec+1)+"단"):(st.len===5?"Full Rosary":"One decade · "+ORD[st.dec]);
   document.body.classList.remove("big");
   let title,text;
   if(s.k==="ann"){
     const m=set.list[s.d];
-    title="The "+ORD[s.d]+" "+set.name+" Mystery";
-    text=m[0]+"\n\n<em>Fruit of the mystery: "+m[1]+"\nRead and reflect: "+m[2]+"\n\nPause for a moment and picture the scene.</em>";
+    title=ko?set.name+" "+(s.d+1)+"단":"The "+ORD[s.d]+" "+set.name+" Mystery";
+    text=ko?m[0]+"을 묵상합시다.\n\n<em>묵상의 열매: "+m[1]+"\n성경 읽기: "+m[2]+"\n\n잠시 그 장면을 마음속에 그려 보세요.</em>":m[0]+"\n\n<em>Fruit of the mystery: "+m[1]+"\nRead and reflect: "+m[2]+"\n\nPause for a moment and picture the scene.</em>";
   }else{
-    title=P[s.k][0];text=P[s.k][1];
-    if(s.note)text="<em>Offered "+s.note+".</em>\n\n"+text;
+    title=PX[s.k][0];text=PX[s.k][1];
+    if(s.note)text=ko?"<em>믿음, 희망, 사랑이 자라도록 바칩니다.</em>\n\n"+text:"<em>Offered "+s.note+".</em>\n\n"+text;
   }
-  $("where").textContent=s.d!=null?(st.len===5?"Decade "+(s.d+1)+" of 5":"One decade · "+ORD[s.d]+" Mystery"):s.sec;
+  $("where").textContent=ko?(s.d!=null?(st.len===5?"5단 중 "+(s.d+1)+"단":"한 단 · "+(s.d+1)+"단"):(s.sec==="Opening"?"시작 기도":"마침 기도")):(s.d!=null?(st.len===5?"Decade "+(s.d+1)+" of 5":"One decade · "+ORD[s.d]+" Mystery"):s.sec);
   $("count").textContent=s.n?s.n+" of "+s.of:(s.times?"× "+s.times:"");
-  const tm=$("times");tm.hidden=!s.times;if(s.times)tm.textContent="Pray "+s.times+" times";
+  const tm=$("times");tm.hidden=!s.times;if(s.times)tm.textContent=ko?s.times+"번 바칩니다":"Pray "+s.times+" times";
   $("title").textContent=title;
   $("text").innerHTML=text; /* fixed text defined above */
   const my=$("myst");
-  if(s.d!=null&&s.k!=="ann"){const m=set.list[s.d];my.hidden=false;my.innerHTML="<b>"+ORD[s.d]+" "+set.name+":</b> "+m[0]+" · <span>"+m[1]+"</span>"}
+  if(s.d!=null&&s.k!=="ann"){const m=set.list[s.d];my.hidden=false;my.innerHTML=ko?"<b>"+set.name+" "+(s.d+1)+"단:</b> "+m[0]+" · <span>"+m[1]+"</span>":"<b>"+ORD[s.d]+" "+set.name+":</b> "+m[0]+" · <span>"+m[1]+"</span>"}
   else my.hidden=true;
   $("bar").style.width=((st.cur+1)/S.length*100)+"%";
   $("prev").disabled=st.cur===0;
-  $("next").textContent=st.cur===S.length-1?"Finish · Amen":"Next prayer";
+  $("next").textContent=st.cur===S.length-1?(ko?"마침 · 아멘":"Finish · Amen"):(ko?"다음 기도":"Next prayer");
+  $("prev").textContent=ko?"이전":"Back";
   const cb=s.bead==="cross2"?"cross":s.bead;
   svg.querySelectorAll("[data-b]").forEach(el=>{
     const b=el.dataset.b;

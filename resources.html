@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-ko="자료">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,19 +71,20 @@ h1{font-size:clamp(24px,3.6svh,30px) !important;margin:2px 0 2px !important}
 .foot{display:none}
 @media (max-height:620px){.sub{display:none}.top{height:36px !important}.pager button{height:40px !important;min-width:40px !important}}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 <div class="app">
   <div class="top">
-    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-ko="홈">Home</span></a>
   </div>
-  <h1>Resources</h1>
-  <p class="sub">Videos and readings to prepare for Seoul</p>
+  <h1 data-ko="자료">Resources</h1>
+  <p class="sub" data-ko="서울을 준비하는 영상과 읽을거리">Videos and readings to prepare for Seoul</p>
   <div class="chips" role="group" aria-label="Show resources">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="video" aria-pressed="false">Videos</button>
-    <button data-f="reading" aria-pressed="false">Readings</button>
-    <button data-f="website" aria-pressed="false">Websites</button>
+    <button data-f="all" aria-pressed="true" data-ko="전체">All</button>
+    <button data-f="video" aria-pressed="false" data-ko="영상">Videos</button>
+    <button data-f="reading" aria-pressed="false" data-ko="읽을거리">Readings</button>
+    <button data-f="website" aria-pressed="false" data-ko="웹사이트">Websites</button>
   </div>
   <div id="list"></div>
   <p class="foot">St. Paul Chong Hasang Korean Catholic Church</p>
@@ -96,11 +97,13 @@ h1{font-size:clamp(24px,3.6svh,30px) !important;margin:2px 0 2px !important}
    youtube: the video id (the part after youtu.be/) — gives the thumbnail
    duration: e.g. "29:18" (videos)   by: who made it
    summary: 2–3 lines on what it is   why: one line on why to watch/read
+   titleKo: Korean title (if missing, the English title is shown)
    ============================================================ */
 const RESOURCES = [
   {
     type: "video",
     title: "Prepare for World Youth Day 2027: Complete Pilgrim's Guide",
+    titleKo: "2027 세계청년대회 준비: 순례자 완벽 가이드",
     by: "Fr. Daniel Seo",
     url: "https://youtu.be/QgRTP03LAwA",
     youtube: "QgRTP03LAwA",
@@ -111,6 +114,7 @@ const RESOURCES = [
   {
     type: "video",
     title: "Why You Should Attend World Youth Day in 2027",
+    titleKo: "2027 세계청년대회에 꼭 가야 하는 이유",
     by: "Diocese of Springfield in Illinois",
     url: "https://youtu.be/6EvURd4rqCk",
     youtube: "6EvURd4rqCk",
@@ -121,6 +125,7 @@ const RESOURCES = [
   {
     type: "video",
     title: "Preparing for World Youth Day 2027 in Seoul, South Korea",
+    titleKo: "2027 서울 세계청년대회 준비",
     by: "EWTN News",
     url: "https://www.youtube.com/watch?v=FtA4-xAz7Q4",
     youtube: "FtA4-xAz7Q4",
@@ -131,6 +136,7 @@ const RESOURCES = [
   {
     type: "video",
     title: "WYD Seoul 2027 Official Theme Song M/V (Classic Ver.)",
+    titleKo: "2027 서울 WYD 공식 주제가 M/V (클래식 버전)",
     by: "WYD Seoul 2027",
     url: "https://www.youtube.com/watch?v=Y0nIdfhrK0Y",
     youtube: "Y0nIdfhrK0Y",
@@ -141,6 +147,7 @@ const RESOURCES = [
   {
     type: "video",
     title: "Video Message of the Holy Father to Young People on the Opening of Registration for WYD Seoul 2027",
+    titleKo: "2027 서울 WYD 참가 등록 시작에 맞춘 교황님의 젊은이들을 위한 영상 메시지",
     by: "WYD Seoul 2027",
     url: "https://www.youtube.com/watch?v=C4z6E30dEwY",
     youtube: "C4z6E30dEwY",
@@ -151,6 +158,7 @@ const RESOURCES = [
   {
     type: "video",
     title: "World Youth Day 2027 | Trailer",
+    titleKo: "2027 세계청년대회 | 예고편",
     by: "Joshua Lee",
     url: "https://www.youtube.com/watch?v=YNpYGFqCC8g",
     youtube: "YNpYGFqCC8g",
@@ -161,7 +169,8 @@ const RESOURCES = [
 <script>
 {
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const NAME={video:"Video",reading:"Reading",website:"Website"};
+  const NAME_EN={video:"Video",reading:"Reading",website:"Website"},NAME_KO={video:"영상",reading:"읽을거리",website:"웹사이트"};
+  const nm=t=>(LANG==="ko"?NAME_KO:NAME_EN)[t];
   const ICON={reading:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
               website:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'};
   const items=RESOURCES.map((r,i)=>Object.assign({n:i+1},r));
@@ -170,9 +179,10 @@ const RESOURCES = [
     const yt=r.youtube?/^[\w-]{6,20}$/.test(r.youtube)?r.youtube:"":"";
     const bg=yt?' style="background-image:url(https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg)"':'';
     const inner=yt?'<span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>'+(r.duration?'<span class="dur">'+esc(r.duration)+'</span>':''):(ICON[r.type]||ICON.website);
-    const meta=[r.by,NAME[r.type],r.duration&&r.type==="video"?Math.round(r.duration.split(":").reduce((a,b)=>a*60+ +b,0)/60)+" min":""].filter(Boolean).map(esc).join(" · ");
+    const mins=r.duration&&r.type==="video"?Math.round(r.duration.split(":").reduce((a,b)=>a*60+ +b,0)/60):0;
+    const meta=[r.by,nm(r.type),mins?mins+T(" min","분"):""].filter(Boolean).map(esc).join(" · ");
     const safeUrl=/^https?:\/\//i.test(r.url||"")?esc(r.url):"#";
-    return '<a class="item" href="'+safeUrl+'" target="_blank" rel="noopener"><div class="row"><span class="thumb"'+bg+'>'+inner+'<span class="no">'+r.n+'</span></span><div class="txt"><div class="ttl">'+esc(r.title)+'</div><div class="meta">'+meta+'</div></div></div>'+
+    return '<a class="item" href="'+safeUrl+'" target="_blank" rel="noopener"><div class="row"><span class="thumb"'+bg+'>'+inner+'<span class="no">'+r.n+'</span></span><div class="txt"><div class="ttl">'+esc(TF(r,"title"))+'</div><div class="meta">'+meta+'</div></div></div>'+
       '</a>';
   }
   const PER=5; let page=1;
@@ -181,12 +191,13 @@ const RESOURCES = [
     const list=items.filter(r=>f==="all"||r.type===f);
     const pages=Math.max(1,Math.ceil(list.length/PER)); page=Math.min(page,pages);
     const shown=list.slice((page-1)*PER,page*PER);
-    let h=list.length?shown.map(card).join(""):'<div class="empty">Nothing here yet.</div>';
+    let h=list.length?shown.map(card).join(""):'<div class="empty">'+T("Nothing here yet.","아직 없어요.")+'</div>';
     if(pages>1){
-      h+='<nav class="pager" aria-label="Pages"><button data-p="'+(page-1)+'" aria-label="Previous page"'+(page===1?' disabled':'')+'>'+arrow(-1)+'</button>';
+      h+='<nav class="pager" aria-label="Pages"><button data-p="'+(page-1)+'" data-dir="prev" aria-label="'+T("Previous page","이전 페이지")+'"'+(page===1?' disabled':'')+'>'+arrow(-1)+'</button>';
       for(let i=1;i<=pages;i++)h+='<button data-p="'+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';
-      h+='<button data-p="'+(page+1)+'" aria-label="Next page"'+(page===pages?' disabled':'')+'>'+arrow(1)+'</button></nav>';
-      h+='<p class="pinfo">'+((page-1)*PER+1)+'–'+Math.min(page*PER,list.length)+' of '+list.length+'</p>';
+      h+='<button data-p="'+(page+1)+'" data-dir="next" aria-label="'+T("Next page","다음 페이지")+'"'+(page===pages?' disabled':'')+'>'+arrow(1)+'</button></nav>';
+      const rng=((page-1)*PER+1)+'–'+Math.min(page*PER,list.length);
+      h+='<p class="pinfo">'+(LANG==="ko"?list.length+'개 중 '+rng:rng+' of '+list.length)+'</p>';
     }
     const el=document.getElementById("list"); el.innerHTML=h;
     el.querySelectorAll(".pager button").forEach(b=>b.addEventListener("click",()=>{
@@ -201,7 +212,8 @@ const RESOURCES = [
   let sx=null,sy=0;const L=document.getElementById("list");
   L.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   L.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
-    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const b=document.querySelector('.pager button[aria-label="'+(dx<0?'Next page':'Previous page')+'"]');if(b&&!b.disabled)b.click()}});
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const b=document.querySelector('.pager button[data-dir="'+(dx<0?'next':'prev')+'"]');if(b&&!b.disabled)b.click()}});
+  window.addEventListener("langchange",render);
   render();
 }
 </script>

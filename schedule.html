@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-ko="일정">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,19 +70,20 @@ h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.0
 .foot{margin-top:22px;text-align:center;font-size:13px;color:#8f8b80}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 <div class="app">
   <div class="top">
-    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
+    <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-ko="홈">Home</span></a>
   </div>
-  <h1>Schedule</h1>
-  <p class="sub">Our journey to WYD Seoul 2027 · tap an event for details</p>
+  <h1 data-ko="일정">Schedule</h1>
+  <p class="sub" data-ko="2027 서울 WYD를 향한 여정 · 일정을 누르면 자세히 볼 수 있어요">Our journey to WYD Seoul 2027 · tap an event for details</p>
 
   <div class="tabs" role="group" aria-label="Show events">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="up" aria-pressed="false">Upcoming</button>
-    <button data-f="past" aria-pressed="false">Past</button>
+    <button data-f="all" aria-pressed="true" data-ko="전체">All</button>
+    <button data-f="up" aria-pressed="false" data-ko="예정">Upcoming</button>
+    <button data-f="past" aria-pressed="false" data-ko="지난 일정">Past</button>
   </div>
 
   <div id="list"></div>
@@ -96,6 +97,8 @@ h1{margin:6px 0 4px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.0
    date: "YYYY-MM-DD"   time / place / who: leave "" if not known yet
    details: a short paragraph (or "")   summary: key points list (optional)
    audio: recording file name in this folder (optional)   transcript: [{h, t}] (optional)
+   한글: add the same field with "Ko" at the end (titleKo, timeKo, placeKo, whoKo,
+   detailsKo, summaryKo). If a Korean field is missing, the English one is shown.
    ============================================================ */
 const SCHEDULE = [
 {
@@ -103,8 +106,24 @@ const SCHEDULE = [
  "title": "Preliminary Meeting",
  "titleKo": "예비 모임",
  "time": "Around 7:15 PM",
+ "timeKo": "오후 7시 15분경",
  "place": "Parish",
+ "placeKo": "본당",
  "who": "Students & Parents",
+ "whoKo": "학생 및 학부모",
+ "summaryKo": [
+  "2027 서울 WYD는 8월 3일부터 8일까지 열립니다. 8월 1일 시애틀에서 출발해 8월 2일 도착하고, 8월 10일 돌아오는 일정으로 계획하고 있습니다.",
+  "WYD는 여행이 아니라 순례입니다. 이번에 세계청년대회가 한국에서 열리기 때문에 가는 것입니다.",
+  "참가는 아직 확정되지 않았으며, 이미 두 가정이 참가를 취소했습니다.",
+  "조직위원회 공식 패키지(처치 스테이 또는 홈스테이 포함)로 참가합니다. A1(8월 2일 저녁~8월 9일: 숙박, 식사, 교통, 보험, 순례자 키트) 또는 A1+(하루 추가, 8월 10일까지) 중에서 선택합니다.",
+  "항공권: 8월 1일 시애틀에서 출발하고 8월 10일 인천에서 함께 돌아오는 경우 공동 구매합니다. 마일리지를 쓰거나 일정이 다른 분은 개별 구매합니다. 11월 13일 기준 왕복 약 1,710불(대한항공, 델타), 2,400불(알래스카)이었습니다.",
+  "1인 기본 비용: 항공료(약 1,700불) + 패키지 참가비(약 340불, 하루가 아니라 전체 기간) = 약 2,100불. 추가 비용(현지 교통, 간식, 마지막 자유일, 준비 활동, 용돈 등)은 참가 확정서와 함께 안내합니다.",
+  "항공료와 패키지 참가비는 각 가정이 부담합니다. 시애틀 대교구 청소년국에서 본당에 1만 불을 지원하며, 나머지 비용은 본당에서 최대한 지원할 예정입니다.",
+  "준비: WYD, 한국, 한국 교회에 대한 강의 3~4회, 내년 봄 시애틀 대교구 WYD 참가자 모임(날짜 미정), 학생 모금 활동 2~3회, 친교 활동과 기도, 1박 피정 가능성. 매월 토요일 또는 일요일에 모이며, 12월 중순에 시작합니다.",
+  "참가 확정서는 학생이 직접 작성해서 제출합니다. 목표는 1월 초입니다(처치 스테이/홈스테이 마감은 2027년 5월 31일이지만 항공료가 오를 수 있음).",
+  "인솔자: 신부님 외 3명 예정. 레이시 공동체에서 1명이 확정되었고, 타코마에서 2명에게 연락 중입니다.",
+  "참가 확정 후 학부모 단톡방을 엽니다. 그전까지는 개별 카카오톡으로 안내합니다."
+ ],
  "audio": "meeting.mp3",
  "summary": [
   "WYD Seoul 2027 runs August 3–8. The group plans to leave Seattle on August 1, arrive August 2, and return August 10.",
@@ -191,33 +210,38 @@ const SCHEDULE = [
   const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  const blank='<span class="blank">To be added</span>';
+  const MON_KO=m=>(m+1)+"월", WK_KO=["일","월","화","수","목","금","토"];
+  const TBA=()=>T("To be added","추후 안내");
   const evs=SCHEDULE.map((e,i)=>{const d=parse(e.date);return Object.assign({},e,{i,d,diff:Math.round((d-today)/86400000)})}).sort((a,b)=>a.d-b.d);
   let filter="all";
   const card=e=>{
-    const past=e.diff<0;
-    const tag=e.diff===0?'<span class="tag today">Today</span>':past?'<span class="tag">Past</span>':'<span class="tag up">In '+e.diff+' day'+(e.diff===1?'':'s')+'</span>';
-    const meta=[e.time,e.place].filter(Boolean).map(esc).join(" · ");
+    const past=e.diff<0, ko=LANG==="ko";
+    const tag=e.diff===0?'<span class="tag today">'+T("Today","오늘")+'</span>':past?'<span class="tag">'+T("Past","지난 일정")+'</span>':'<span class="tag up">'+(ko?e.diff+"일 남음":'In '+e.diff+' day'+(e.diff===1?'':'s'))+'</span>';
+    const time=TF(e,"time"),place=TF(e,"place"),who=TF(e,"who"),details=TF(e,"details"),summary=TF(e,"summary")||[];
+    const t1=ko&&e.titleKo?e.titleKo:e.title, t2=ko&&e.titleKo?e.title:e.titleKo;
+    const meta=[time,place].filter(Boolean).map(esc).join(" · ");
+    const dateLong=ko?e.d.getFullYear()+"년 "+(e.d.getMonth()+1)+"월 "+e.d.getDate()+"일 "+WK_KO[e.d.getDay()]+"요일":WK[e.d.getDay()].charAt(0)+WK[e.d.getDay()].slice(1).toLowerCase()+", "+MONTH[e.d.getMonth()]+" "+e.d.getDate()+", "+e.d.getFullYear();
+    const dd=v=>v?'<dd>'+esc(v)+'</dd>':'<dd class="blank">'+TBA()+'</dd>';
     return `<article class="ev${past?" past":""}" id="ev${e.i}">
       <button class="head" aria-expanded="false" aria-controls="b${e.i}">
-        <span class="date"><div class="m">${MON[e.d.getMonth()]}</div><div class="d">${e.d.getDate()}</div><div class="w">${WK[e.d.getDay()]}</div></span>
-        <span class="info"><b>${esc(e.title)}</b>${e.titleKo?'<span class="ko">'+esc(e.titleKo)+'</span>':''}<span class="tags">${tag}${e.who?'<span class="tag">'+esc(e.who)+'</span>':''}${meta?'<span class="tag">'+meta+'</span>':''}</span></span>
+        <span class="date"><div class="m">${ko?MON_KO(e.d.getMonth()):MON[e.d.getMonth()]}</div><div class="d">${e.d.getDate()}</div><div class="w">${ko?WK_KO[e.d.getDay()]:WK[e.d.getDay()]}</div></span>
+        <span class="info"><b>${esc(t1)}</b>${t2?'<span class="ko">'+esc(t2)+'</span>':''}<span class="tags">${tag}${who?'<span class="tag">'+esc(who)+'</span>':''}${meta?'<span class="tag">'+meta+'</span>':''}</span></span>
         ${chev}
       </button>
       <div class="body" id="b${e.i}">
         <dl class="rows">
-          <dt>Date</dt><dd>${WK[e.d.getDay()].charAt(0)+WK[e.d.getDay()].slice(1).toLowerCase()}, ${MONTH[e.d.getMonth()]} ${e.d.getDate()}, ${e.d.getFullYear()}</dd>
-          <dt>Time</dt>${e.time?'<dd>'+esc(e.time)+'</dd>':'<dd class="blank">To be added</dd>'}
-          <dt>Place</dt>${e.place?'<dd>'+esc(e.place)+'</dd>':'<dd class="blank">To be added</dd>'}
-          <dt>Who</dt>${e.who?'<dd>'+esc(e.who)+'</dd>':'<dd class="blank">To be added</dd>'}
+          <dt>${T("Date","날짜")}</dt><dd>${dateLong}</dd>
+          <dt>${T("Time","시간")}</dt>${dd(time)}
+          <dt>${T("Place","장소")}</dt>${dd(place)}
+          <dt>${T("Who","대상")}</dt>${dd(who)}
         </dl>
         <div class="det">
-          <h4>Details</h4>
-          ${e.audio?'<div class="audio"><div class="al"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Meeting recording</div><audio controls preload="metadata" src="'+audioSrc(e.audio)+'"></audio></div>':''}
-          ${e.details?'<p>'+esc(e.details)+'</p>':''}
-          ${(e.summary||[]).length?'<div class="kp"><div class="kh">Key points</div><ul>'+e.summary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':''}
-          ${(e.transcript||[]).length?'<details class="tr"><summary>Full meeting notes (Korean) · '+e.transcript.length+' sections</summary>'+e.transcript.map(x=>'<h5>'+esc(x.h)+'</h5><p>'+esc(x.t)+'</p>').join("")+'</details>':''}
-          ${!e.details&&!e.audio&&!(e.summary||[]).length&&!(e.transcript||[]).length?'<p class="blank">To be added</p>':''}
+          <h4>${T("Details","자세히")}</h4>
+          ${e.audio?'<div class="audio"><div class="al"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e7b65a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'+T("Meeting recording","회의 녹음")+'</div><audio controls preload="metadata" src="'+audioSrc(e.audio)+'"></audio></div>':''}
+          ${details?'<p>'+esc(details)+'</p>':''}
+          ${summary.length?'<div class="kp"><div class="kh">'+T("Key points","주요 내용")+'</div><ul>'+summary.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':''}
+          ${(e.transcript||[]).length?'<details class="tr"><summary>'+(ko?'회의록 전문 · '+e.transcript.length+'개 항목':'Full meeting notes (Korean) · '+e.transcript.length+' sections')+'</summary>'+e.transcript.map(x=>'<h5>'+esc(x.h)+'</h5><p>'+esc(x.t)+'</p>').join("")+'</details>':''}
+          ${!details&&!e.audio&&!summary.length&&!(e.transcript||[]).length?'<p class="blank">'+TBA()+'</p>':''}
         </div>
       </div>
     </article>`;
@@ -226,8 +250,8 @@ const SCHEDULE = [
     const list=evs.filter(e=>filter==="all"||(filter==="up"?e.diff>=0:e.diff<0));
     const up=list.filter(e=>e.diff>=0),past=list.filter(e=>e.diff<0).reverse();
     let h="";
-    if(filter!=="past"){h+='<div class="group">Upcoming</div>'+(up.length?up.map(card).join(""):'<div class="empty">No upcoming events yet.<br>New meetings will appear here.</div>');}
-    if(filter!=="up"){h+='<div class="group">Past</div>'+(past.length?past.map(card).join(""):'<div class="empty">No past events.</div>');}
+    if(filter!=="past"){h+='<div class="group">'+T("Upcoming","다가오는 일정")+'</div>'+(up.length?up.map(card).join(""):'<div class="empty">'+T("No upcoming events yet.<br>New meetings will appear here.","아직 예정된 일정이 없어요.<br>새 모임이 생기면 여기에 올라와요.")+'</div>');}
+    if(filter!=="up"){h+='<div class="group">'+T("Past","지난 일정")+'</div>'+(past.length?past.map(card).join(""):'<div class="empty">'+T("No past events.","지난 일정이 없어요.")+'</div>');}
     document.getElementById("list").innerHTML=h;
     document.querySelectorAll(".ev .head").forEach(b=>b.addEventListener("click",()=>{
       const ev=b.closest(".ev"),open=!ev.classList.contains("open");
@@ -237,6 +261,7 @@ const SCHEDULE = [
   document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
     filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
   }));
+  window.addEventListener("langchange",()=>{const open=[...document.querySelectorAll(".ev.open")].map(x=>x.id);render();open.forEach(id=>{const ev=document.getElementById(id);if(ev){ev.classList.add("open");ev.querySelector(".head").setAttribute("aria-expanded","true")}})});
   if(document.readyState==="complete")render();else window.addEventListener("load",render);
 }
 </script>

@@ -37,29 +37,29 @@ a{color:#f1ecdf;text-decoration:none}a:hover{color:#ffffff}
 @media (prefers-reduced-motion:reduce){.iarrow{animation:none}}
 
 /* fit any phone height: everything scales with the visible screen, and the page can scroll if still short */
-.home{width:100% !important;max-width:430px;height:auto !important;min-height:calc(100vh - var(--ic,0px));min-height:calc(100svh - var(--ic,0px));overflow:visible !important;padding-bottom:env(safe-area-inset-bottom)}
-.hero{padding:calc(env(safe-area-inset-top) + 8px) 18px 0 !important;gap:clamp(6px,1.4svh,14px) !important}
-.ttl{font-size:clamp(22px,3.5svh,29px) !important}
-.arch{--ah:clamp(84px,calc(100svh - var(--ic,0px) - 2 * clamp(78px,12.5svh,124px) - 330px),224px);height:var(--ah) !important;width:calc(var(--ah) * .77) !important;border-radius:999px 999px 12px 12px !important}
+.home{width:100% !important;max-width:430px;height:auto !important;min-height:calc(calc(100 * var(--u)));min-height:calc(calc(100 * var(--u)));overflow:visible !important;padding-bottom:env(safe-area-inset-bottom)}
+.hero{padding:calc(env(safe-area-inset-top) + 8px) 18px 0 !important;gap:clamp(6px,calc(1.4 * var(--u)),14px) !important}
+.ttl{font-size:clamp(22px,calc(3.5 * var(--u)),29px) !important}
+.arch{--ah:clamp(84px,calc(calc(100 * var(--u)) - 2 * clamp(78px,calc(12.5 * var(--u)),124px) - 330px),224px);height:var(--ah) !important;width:calc(var(--ah) * .77) !important;border-radius:999px 999px 12px 12px !important}
 .arch img{border-radius:999px 999px 8px 8px !important}
-.logos img:first-child{height:clamp(36px,6.5svh,60px) !important}
-.logos span{height:clamp(28px,5svh,44px) !important}
-.logos img:last-child{width:clamp(110px,17svh,160px) !important}
-.qb{padding:clamp(6px,1.4svh,14px) 18px 0 !important;gap:clamp(2px,.6svh,6px) !important}
-.q{font-size:clamp(19px,3svh,27px) !important}
+.logos img:first-child{height:clamp(36px,calc(6.5 * var(--u)),60px) !important}
+.logos span{height:clamp(28px,calc(5 * var(--u)),44px) !important}
+.logos img:last-child{width:clamp(110px,calc(17 * var(--u)),160px) !important}
+.qb{padding:clamp(6px,calc(1.4 * var(--u)),14px) 18px 0 !important;gap:clamp(2px,calc(.6 * var(--u)),6px) !important}
+.q{font-size:clamp(19px,calc(3 * var(--u)),27px) !important}
 .qb>span{margin-top:2px !important}
-.menu{padding:clamp(10px,2svh,18px) 16px clamp(12px,2.4svh,22px) !important;gap:clamp(8px,1.2svh,10px) !important}
+.menu{padding:clamp(10px,calc(2 * var(--u)),18px) 16px clamp(12px,calc(2.4 * var(--u)),22px) !important;gap:clamp(8px,calc(1.2 * var(--u)),10px) !important}
 .home{justify-content:flex-start}
 .qb{margin-top:auto}
 .menu{margin-top:auto}
-.qb>span{font-size:clamp(14px,4.2vw,17px) !important}
-.tile{min-height:clamp(70px,10.5svh,116px) !important;gap:clamp(5px,1svh,10px) !important;padding:8px 4px !important}
-.tile>span:first-child{width:clamp(34px,5svh,48px) !important;height:clamp(34px,5svh,48px) !important}
+.qb>span{font-size:clamp(12px,4vw,17px) !important}
+.tile{min-height:clamp(70px,calc(10.5 * var(--u)),116px) !important;gap:clamp(5px,calc(1 * var(--u)),10px) !important;padding:8px 4px !important}
+.tile>span:first-child{width:clamp(34px,calc(5 * var(--u)),48px) !important;height:clamp(34px,calc(5 * var(--u)),48px) !important}
 
 /* menu buttons: gold circles */
 .menu{grid-auto-rows:1fr}
-.q{white-space:nowrap;font-size:min(clamp(19px,3svh,27px),6.2vw) !important}
-html[lang=ko] .q{font-size:min(clamp(18px,2.7svh,24px),5.6vw) !important}
+.q{white-space:nowrap;font-size:min(clamp(19px,calc(3 * var(--u)),27px),6.2vw) !important}
+html[lang=ko] .q{font-size:min(clamp(18px,calc(2.7 * var(--u)),24px),5.6vw) !important}
 .qb>span{white-space:nowrap;line-height:1.2}
 .qb>p{line-height:20px}
 html,body{overflow-x:hidden}
@@ -68,7 +68,7 @@ html,body{overflow-x:hidden}
 .logos img:first-child{aspect-ratio:381/432}
 .logos img:last-child{aspect-ratio:726/240;height:auto}
 /* tiles keep one fixed size: labels stay on one line, so a font loading late cannot change the height */
-.tile{height:clamp(78px,12.5svh,124px) !important;min-height:0 !important;overflow:hidden}
+.tile{height:clamp(78px,calc(12.5 * var(--u)),124px) !important;min-height:0 !important;overflow:hidden}
 .tile>span:last-child{font-size:min(15px,3.7vw) !important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tile{background:rgba(231,182,90,.07) !important;border:1.5px solid rgba(231,182,90,.75) !important;border-radius:20px !important;transition:transform .12s,background .12s}
 .tile:active{transform:scale(.97);background:rgba(231,182,90,.16) !important}
@@ -80,7 +80,7 @@ html,body{overflow-x:hidden}
 .home{position:relative;background:radial-gradient(130% 45% at 50% 20%,#1d2650 0%,rgba(13,18,38,0) 70%),#0d1226 !important}
 .hero{background:none !important}
 .hero{position:relative}
-.langrow{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 8px + clamp(22px,3.5svh,29px) * 1.1 + clamp(6px,1.4svh,14px));z-index:5;opacity:.72}
+.langrow{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 8px + clamp(22px,calc(3.5 * var(--u)),29px) * 1.1 + clamp(6px,calc(1.4 * var(--u)),14px));z-index:5;opacity:.72}
 .langrow:hover,.langrow:focus-within{opacity:1}
 .lang{display:flex;gap:1px;padding:2px;border:1px solid rgba(231,182,90,.45);border-radius:999px;background:rgba(13,18,38,.35)}
 .lang button{position:relative;min-width:34px;height:22px;padding:0 8px;border:0;border-radius:999px;background:none;color:#d8d2c2;font:600 12px/22px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
@@ -89,8 +89,23 @@ html,body{overflow-x:hidden}
 .lang button:focus-visible{outline:3px solid #f5cf5f;outline-offset:2px}
 html[lang=ko] .q{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;font-weight:700 !important;line-height:1.35 !important}
 html[lang=ko] .ttl{font-feature-settings:'lnum' 1}
+
+/* the home screen is one fixed, full-screen page: it cannot scroll or shift, and is measured from the real screen */
+:root{--u:1svh}
+html,body{height:100%;overflow:hidden !important;overscroll-behavior:none}
+body{position:fixed;inset:0}
+.ic{flex:none}
+.home{flex:1 1 auto;min-height:0 !important;height:auto !important;overflow:hidden !important}
 </style>
 <script src="i18n.js"></script>
+<script>
+(function(){
+  function u(){var h=document.querySelector(".home");var H=(h&&h.clientHeight)||window.innerHeight;if(H>200)document.documentElement.style.setProperty("--u",(H/100)+"px")}
+  window.wydFit=u;
+  ["DOMContentLoaded","load","pageshow","resize","orientationchange"].forEach(function(e){window.addEventListener(e,function(){u();setTimeout(u,60);setTimeout(u,300)})});
+  if(window.visualViewport)visualViewport.addEventListener("resize",u);
+})();
+</script>
 </head>
 <body>
 <section id="ic" class="ic" hidden aria-label="Get the app">
@@ -210,7 +225,7 @@ html[lang=ko] .ttl{font-feature-settings:'lnum' 1}
   $("icOpen").addEventListener("click",openInBrowser);
   $("icX").addEventListener("click",()=>{try{localStorage.setItem(KEY,String(Date.now()+3*86400000))}catch(e){}$("ic").hidden=true;$("iarrow").hidden=true});
   if(isAndroid&&!standalone)setTimeout(()=>{androidManual=true;if(!deferred)show()},2500);
-  function fit(){const c=$("ic");document.documentElement.style.setProperty("--ic",c.hidden?"0px":(c.offsetHeight+8)+"px")}
+  function fit(){const c=$("ic");document.documentElement.style.setProperty("--ic",c.hidden?"0px":(c.offsetHeight+8)+"px");if(window.wydFit)wydFit()}
   $("icX").addEventListener("click",fit);
   try{history.scrollRestoration="manual"}catch(e){}
   addEventListener("pageshow",()=>scrollTo(0,0));

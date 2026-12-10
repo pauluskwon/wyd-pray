@@ -61,11 +61,6 @@ h1{margin:6px 0 14px;font-family:'Lexend',system-ui,sans-serif;letter-spacing:-.
 <div class="app">
   <div class="top">
     <a class="back" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
-    <div class="sz" role="group" aria-label="Text size">
-      <button data-s="16" aria-label="Smaller text">A−</button>
-      <button data-s="18" aria-label="Normal text">A</button>
-      <button data-s="22" aria-label="Larger text">A+</button>
-    </div>
   </div>
   <h1>WYD Prayer</h1>
   <div class="list">
@@ -216,15 +211,7 @@ Amen.</p>
     c.querySelector('.more').addEventListener('click',function(){toggle(c);});
     c.querySelector('.body').addEventListener('click',function(){if(!c.classList.contains('open'))toggle(c);});
   });
-  var btns=[].slice.call(document.querySelectorAll('.sz button'));
-  function set(v){
-    document.documentElement.style.setProperty('--fs',v+'px');
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===String(v));});
-    try{localStorage.setItem('wyd-fs',v);}catch(e){}
-  }
-  var saved=18;try{saved=+localStorage.getItem('wyd-fs')||18;}catch(e){}
-  set(saved);
-  btns.forEach(function(b){b.addEventListener('click',function(){set(+b.dataset.s);});});
+
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>

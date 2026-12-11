@@ -1,6 +1,6 @@
 /* WYD Pray service worker: always tries the network first, so every update
    reaches installed phones; falls back to the saved copy when offline. */
-const CACHE = "wyd-pray-v2";
+const CACHE = "wyd-pray-v3";
 const CORE = ["./","index.html", "i18n.js","prayer.html","rosary.html","schedule.html","resources.html","news.html","photos.html","manifest.webmanifest","icons/icon-192.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(()=>{})); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
